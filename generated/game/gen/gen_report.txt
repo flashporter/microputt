@@ -1,0 +1,169 @@
+as2c report
+classes written: 206
+parse errors: 0
+
+classes not linked (nothing the document classes reach names them; the Flash compiler leaves them out): 147
+  Accessibility
+  AccessibilityProperties
+  AntiAliasType
+  AsyncErrorEvent
+  AudioPlaybackMode
+  BevelFilter
+  BitmapDataChannel
+  BitmapFilterQuality
+  BitmapFilterType
+  BlendMode
+  BlurFilter
+  CapsStyle
+  ColorMatrixFilter
+  Context3DCompareMode
+  Context3DTextureFormat
+  ContextMenu
+  ContextMenuBuiltInItems
+  ContextMenuEvent
+  ContextMenuItem
+  ConvolutionFilter
+  DatagramSocket
+  DebugPathDisplay
+  DefinitionError
+  DisplacementMapFilter
+  DropShadowFilter
+  ElementFormat
+  EvalError
+  ExtensionContext
+  ExternalInterface
+  File
+  FileFilter
+  FileMode
+  FileReference
+  FileStream
+  FlxAnim
+  FlxBasic
+  FlxButton
+  FlxCamera
+  FlxDebugger
+  FlxEmitter
+  FlxG
+  FlxGame
+  FlxGroup
+  FlxList
+  FlxObject
+  FlxParticle
+  FlxPath
+  FlxPoint
+  FlxPreloader
+  FlxQuadTree
+  FlxRect
+  FlxReplay
+  FlxSave
+  FlxSound
+  FlxSprite
+  FlxState
+  FlxText
+  FlxTile
+  FlxTileblock
+  FlxTilemap
+  FlxTilemapBuffer
+  FlxTimer
+  FlxU
+  FlxWindow
+  FocusEvent
+  FontDescription
+  FontLookup
+  FontPosture
+  FontStyle
+  FontType
+  FontWeight
+  FrameRecord
+  GameInput
+  GlowFilter
+  GradientBevelFilter
+  GradientGlowFilter
+  GradientType
+  GridFitType
+  Input
+  InterpolationMethod
+  InvalidSWFError
+  JSON
+  JSONParser
+  JointStyle
+  Keyboard
+  LineScaleMode
+  LoaderContext
+  Log
+  MemoryError
+  Mouse
+  MouseCursor
+  MouseCursorData
+  MouseRecord
+  Multitouch
+  MultitouchInputMode
+  NativeApplication
+  NativeProcess
+  NativeProcessExitEvent
+  NativeProcessStartupInfo
+  NetStatusEvent
+  Orientation3D
+  Perf
+  PixelSnapping
+  QName
+  ScriptTimeoutError
+  SecurityDomain
+  ShaderFilter
+  ShaderInput
+  ShaderJob
+  ShaderParameter
+  SpreadMethod
+  StackOverflowError
+  StageAlign
+  StageDisplayState
+  StageOrientation
+  StageOrientationEvent
+  StageQuality
+  StageScaleMode
+  SyntaxError
+  System
+  SystemIdleMode
+  TextBlock
+  TextElement
+  TextFieldAutoSize
+  TextFormatAlign
+  TextLine
+  TimerManager
+  TouchEvent
+  TransformGestureEvent
+  TriangleCulling
+  URLStream
+  Utils3D
+  VCR
+  VerifyError
+  Video
+  Vis
+  Watch
+  WatchEntry
+  XMLNode
+  flash_ui_Keyboard
+  flash_ui_Mouse
+  pkgfn_clearInterval
+  pkgfn_clearTimeout
+  pkgfn_registerClassAlias
+  pkgfn_sendToURL
+  pkgfn_setInterval
+  pkgfn_setTimeout
+
+class lookups by a name made at run time (a class only such a name reaches is not linked above, as the Flash compiler does; one the original SWF had: port.json "translated": {"keep": [names]}): 4
+  Loader.as:130: return getDefinitionByName(name) as Class;
+  ApplicationDomain.as:25: return getDefinitionByName(name);
+  ApplicationDomain.as:31: return getDefinitionByName(name) != null;
+  §_-0h§.as:63: var _loc7_:Class = getDefinitionByName(param1) as Class;
+
+classes that crashed the tool: 0
+
+names no source defines (ReferenceError #1065 when reached, as in Flash Player): 0
+
+untranslated places (AS2C_TODO): 0
+
+engine functions that are called but not declared in the engine headers: 0
+
+member names used on untyped values (dyn_get/dyn_set/dyn_call): 204
+  Afull Apoint Astick Atip DELETE GAMENAME GAMEURL GET HEAD HIGHSCORES L06 LABEL01 LABEL02 LABEL03 LABEL04 LABEL05 LINK01 LINK02 LINK03 LINK04 LINK05 MESSAGE OPTIONS POST PUT UTC _mochiad_ctr_failed a add addChild addEventListener align alpha api_token api_url api_version apply args audio1_btn audio2_btn b boardID boost boostup border c callProperty callbackID callbackMethod callbackObject callee cancel checkpar checkzone clear click clip clock close color cols confirm_btn connect constructor consumable content count currentFrame d damps default deleteProperty dynamic embedFonts enterFrame error errorCode event f flag font get getChildByName getDescendants getProperty gotoAndPlay gotoAndStop handshake hasProperty height here hitTestPoint hole id id3 inc indent index inf init input invert isAttribute item key keyDown lang lastIndexOf lc leading length lev04 lev05 lev06 lev07 lev08 listenLC loader loaderInfo loaderURL m mochiad_options mouseDown mouseMove mouseUp n name newChannel nextName nextNameIndex nextValue num numChildren object onClose onDisplay onError onEvent onReceive op open options os over parameters partext play points privateProperties properties push put ramps rank removeEventListener render restart_btn rotation rows s scaleX scaleY score search send servURL servicesURL setChildIndex setProperty size soundTransform splice split spon stage status stop substring subtract sync tabside tag target text text01 text02 text03 textnum title toString type unload up useHandCursor value visible vorts w widget width x y z zone

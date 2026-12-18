@@ -1,0 +1,24 @@
+{
+  "_about": "Settings read by FlashPorter's tools/port.py (docs/PORTING_GUIDE.md).",
+  "name": "microputt",
+  "title": "Microputt",
+  "description": "Microputt for Nintendo 3DS",
+  "author": "Damp Gnat / FlashPorter",
+  "original_repo": "Damp Gnat",
+  "asset_root": "original_swf/scripts",
+  "timeline": "original/MicroPutt.swf",
+  "3ds": {
+    "touch": {
+      "click_on_release": [
+        "*"
+      ]
+    }
+  },
+  "layers": [
+    {
+      "file": "DisplayObject.c",
+      "function": "DisplayObject_drawContent",
+      "stereo": true
+    }
+  ]
+}

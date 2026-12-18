@@ -1,0 +1,16 @@
+# Microputt: aim by dragging the stylus from the ball, lift it to putt (port.json "touch": click_on_release);
+# then the info panel (opened by the first tile of the lower screen; while it is open the lower screen shows the whole
+# course, so it is closed by the course's own info button) and the score card (the second tile).
+# (PortHooks.c menu_tiles: tiles of 26 pixels, 4 apart). A check plays 600 frames.
+random 12345
+300 touch 118 105
+306 touch 124 108
+312 touch 132 112
+318 touch 140 116
+330 touch up
+450 touch 17 17
+456 touch up
+510 touch 10 32
+516 touch up
+550 touch 47 17
+556 touch up

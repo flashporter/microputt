@@ -1,0 +1,5 @@
+{
+  "why": "The console's English. No texts: the game's name and messages are its own content file (port/files/MicroPuttContent.txt, which the game reads as on a sponsor's site). pictures/en: the course with FlashPorter's marks (pictures/make_course.py).",
+  "name": "English",
+  "code": {}
+}

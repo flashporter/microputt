@@ -1,0 +1,12 @@
+{
+ "frame": "#9c1050",
+ "icon": [
+  {"fill": "#ffffff"},
+  {"pic": "port/lang/pictures/en/_swf/249.png", "crop": [156, 24, 160, 160], "size": [48, 48], "at": [24, 24], "smooth": true}
+ ],
+ "banner": [
+  {"fill": "#ffffff"},
+  {"pic": "port/lang/pictures/en/_swf/249.png", "size": [198, 120], "at": [128, 78], "smooth": true},
+  {"pic": "home/3ds/title.png", "at": [128, 18], "outline": "#ffffff"}
+ ]
+}

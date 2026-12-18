@@ -1,0 +1,47 @@
+dont=remove
+
+
+FlashPorter's content for Microputt, in Damp Gnat's own layout (www.dampgnat.com/microputtfaq: MicroPuttContent.txt).
+The game reads it at its start as it does on a site, from the same folder as the game.
+Keep LABEL content very short, approx 50 letters. No LINK lines: the console opens no web pages.
+
+
+******************** DO NOT USE 'AND' SIGNS ***********************
+*************** DO NOT CHANGE THE VARIABLE NAMES ******************
+******************* CHANGE CONTENT BELOW ONLY *********************
+
+
+&GAMENAME=FlashPorter Putt
+
+&GAMEURL=
+
+
+&MESSAGE=Flash games live again on the Nintendo 3DS!
+
+Translated line by line from the original ActionScript by FlashPorter: the game's own code, running natively.
+
+PLAYER INSTRUCTIONS:
+Pull the Circle Pad back, let go to putt (A too). Touch the tiles below for info, score and sound.
+
+
+&HIGHSCORES=no
+
+
+
+&LABEL01=FlashPorter: Flash games reborn on the 3DS!
+
+
+
+&LABEL02=Every line of ActionScript, translated to C!
+
+
+
+&LABEL03=No emulator: the game's own code, run natively!
+
+
+
+&LABEL04=Real 3D above, a camera and touch below!
+
+
+
+&LABEL05=Sink it, then see your score card. Well played!

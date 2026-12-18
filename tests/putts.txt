@@ -1,0 +1,110 @@
+# Microputt: 18 putts from the start and from a grid of places (made 2026-12-17 for speed runs; not a check)
+random 12345
+300 touch 118 105
+306 touch 123 107
+312 touch 129 110
+318 touch 134 113
+324 touch 140 116
+332 touch up
+450 touch 97 83
+456 touch 105 82
+462 touch 113 82
+468 touch 121 82
+474 touch 129 82
+482 touch up
+600 touch 134 106
+606 touch 138 111
+612 touch 142 116
+618 touch 146 121
+624 touch 150 126
+632 touch up
+750 touch 171 129
+756 touch 166 127
+762 touch 162 126
+768 touch 157 125
+774 touch 153 124
+782 touch up
+900 touch 208 152
+906 touch 208 158
+912 touch 208 164
+918 touch 208 170
+924 touch 208 177
+932 touch up
+1050 touch 245 175
+1056 touch 251 176
+1062 touch 258 177
+1068 touch 265 178
+1074 touch 272 180
+1082 touch up
+1200 touch 82 68
+1206 touch 87 70
+1212 touch 93 73
+1218 touch 98 76
+1224 touch 104 79
+1232 touch up
+1350 touch 119 91
+1356 touch 127 90
+1362 touch 135 90
+1368 touch 143 90
+1374 touch 151 90
+1382 touch up
+1500 touch 156 114
+1506 touch 160 119
+1512 touch 164 124
+1518 touch 168 129
+1524 touch 172 134
+1532 touch up
+1650 touch 193 137
+1656 touch 188 135
+1662 touch 184 134
+1668 touch 179 133
+1674 touch 175 132
+1682 touch up
+1800 touch 230 160
+1806 touch 230 166
+1812 touch 230 172
+1818 touch 230 178
+1824 touch 230 185
+1832 touch up
+1950 touch 67 183
+1956 touch 73 184
+1962 touch 80 185
+1968 touch 87 186
+1974 touch 94 188
+1982 touch up
+2100 touch 104 76
+2106 touch 109 78
+2112 touch 115 81
+2118 touch 120 84
+2124 touch 126 87
+2132 touch up
+2250 touch 141 99
+2256 touch 149 98
+2262 touch 157 98
+2268 touch 165 98
+2274 touch 173 98
+2282 touch up
+2400 touch 178 122
+2406 touch 182 127
+2412 touch 186 132
+2418 touch 190 137
+2424 touch 194 142
+2432 touch up
+2550 touch 215 145
+2556 touch 210 143
+2562 touch 206 142
+2568 touch 201 141
+2574 touch 197 140
+2582 touch up
+2700 touch 252 168
+2706 touch 252 174
+2712 touch 252 180
+2718 touch 252 186
+2724 touch 252 193
+2732 touch up
+2850 touch 89 61
+2856 touch 95 62
+2862 touch 102 63
+2868 touch 109 64
+2874 touch 116 66
+2882 touch up
