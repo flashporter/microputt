@@ -31,7 +31,9 @@ LEVEL = 100     # height units of one level
 BASE = 280.0    # the underside of the base plate (the lowest level, lev04, is at 300)
 DETAIL = 1.0    # how much of the model's small differences is taken
 DETAIL_R = 6    # what is smaller than this (pixels) is detail
-STEP = 3        # plan pixels for one sample (a plan pixel is 0.2 units: 3 of them are 0.4 pixels of the picture)
+SMOOTH = 40    # floors_continued: less than this (the sum of the three colours' differences) is no edge between two pixels
+BEHIND = 1.5 * LEVEL  # floors_continued: the plan farther than the floor below by more than this is behind the course
+STEP = 3      # plan pixels for one sample (a plan pixel is 0.2 units: 3 of them are 0.4 pixels of the picture)
 
 
 def geometry():
@@ -133,6 +135,36 @@ def smooth(a, r):
     return (c[n:, n:] - c[:-n, n:] - c[n:, :-n] + c[:-n, :-n]) / (n * n)
 
 
+def floors_continued(near, seen, pic, k):
+    """The picture has course (its red) where the plan has nothing: the flared foot of the right tower behind the tower. The
+    ground there is the far plate behind the course, so that corner fell back in 3D. Such a pixel is the floor under it in the
+    picture, continued back: the nearest pixel of the plan below it in the same run of red, less a floor's slope (a pixel up
+    on a flat floor is 1 / default units farther)."""
+    a = np.asarray(pic).astype(int)
+    red = a[:, :, 0] - a[:, :, 1] > 60
+    # no edge in the picture between a pixel and the one below it: the same surface goes on
+    smooth_down = np.zeros((H, W), bool)
+    smooth_down[:-1] = np.abs(a[:-1] - a[1:]).sum(2) < SMOOTH
+    out = near.copy()
+    filled = 0
+    for x in range(W):
+        below = None  # (nearness, row) of the nearest pixel of the plan below, in this run of red
+        for y in range(H - 1, -1, -1):
+            if not red[y, x]:
+                below = None
+                continue
+            floor = below[0] - (below[1] - y) / k["default"] if below is not None else None
+            # the plan's own nearness, unless it is far behind the floor below going on without an edge: more than BEHIND is
+            # not a step or a recess of the course but something behind it (the side of the block under the upper cup)
+            if seen[y, x] and (floor is None or near[y, x] >= floor - BEHIND or not smooth_down[y, x]):
+                below = (near[y, x], y)
+            elif floor is not None:
+                out[y, x] = floor
+                filled += 1
+    print("course pixels the plan has not: %d continued from the floor below" % filled)
+    return out
+
+
 def main():
     if sys.argv[1:] == ["geometry"]:
         geometry()
@@ -145,6 +177,7 @@ def main():
     ground = (sy - k["1Z"]) / k["default"] + 2 * (LEVEL * 3)
     near = np.where(seen, near, ground)
     pic = course_picture()
+    near = floors_continued(near, seen, pic, k)
     model = model_depth(pic)
     # the model in the units of the shape (the best straight line where the shape is known), and only its small differences
     a, b = np.polyfit(model[seen], near[seen], 1)
