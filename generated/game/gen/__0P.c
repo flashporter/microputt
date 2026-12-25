@@ -56,6 +56,7 @@ const As3Class __0P_class = {
 	.gvt = &__0P_gvt,
 	.gcRefs = __0P_gcRefs,
 	.gcRefCount = 5,
+	.qualified = "__3b::__0P",
 };
 
 __0P *__0P_new(void)
@@ -231,6 +232,8 @@ void __0P_sync(__0P *self, Event *param1)
 	Any _loc2_ = ANY_NULL;
 	uint32_t _i1;
 	As3List *_l1;
+	Any _o1;
+	uint32_t _d1;
 	Any _t2;
 	const char *_t3;
 	Number _t4;
@@ -241,7 +244,10 @@ void __0P_sync(__0P *self, Event *param1)
 	}
 	self->__5D = self->__3B;
 	_loc2_ = any_obj(Dict_new());
-	for (_l1 = any_keys(self->switch_), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+	for (_o1 = self->switch_, _d1 = as3_dictDeletes, _l1 = any_keys(_o1), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+		if (any_key_gone(_o1, _l1, _i1, _d1)) {
+			continue;
+		}
 		_loc3_ = any_coerce_str(List_get(_l1, _i1));
 		_t2 = _loc2_, _t3 = _loc3_, _t4 = __4S_get_value(((__4S *)any_cast(dyn_index_in(&__0P_class, self->switch_, any_str(_loc3_)), &__4S_class))), dyn_index_set_in(&__0P_class, _t2, any_str(_t3), any_num(_t4));
 	}
@@ -275,11 +281,15 @@ void __0P___4D(__0P *self, __2d *param1)
 	__0P *_t1;
 	uint32_t _i2;
 	As3List *_l2;
+	Any _o2;
+	uint32_t _d2;
 	Any _t3;
 	const char *_t4;
 	__4S *_t5;
 	uint32_t _i6;
 	As3List *_l6;
+	Any _o6;
+	uint32_t _d6;
 	AS3_SELF(self);
 	_loc2_ = NULL;
 	_loc3_ = NAN;
@@ -290,13 +300,19 @@ void __0P___4D(__0P *self, __2d *param1)
 	AS3_STORE_WB_ANY(self->switch_, any_obj(Dict_new()));
 	_t1 = self, AS3_STORE_FIELD(As3List *, AS3_NN(__0P *, _t1), AS3_NN(__0P *, _t1)->__3k, List_new());
 	if (any_to_bool(AS3_NN(__2d *, param1)->data)) {
-		for (_l2 = any_keys(AS3_NN(__2d *, param1)->data), _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
+		for (_o2 = AS3_NN(__2d *, param1)->data, _d2 = as3_dictDeletes, _l2 = any_keys(_o2), _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
+			if (any_key_gone(_o2, _l2, _i2, _d2)) {
+				continue;
+			}
 			_loc2_ = any_coerce_str(List_get(_l2, _i2));
 			List_push(AS3_NN(As3List *, self->__3k), any_str(_loc2_));
 			_t3 = self->switch_, _t4 = _loc2_, _t5 = __4S_new(any_to_num(dyn_index_in(&__0P_class, AS3_NN(__2d *, param1)->data, any_str(_loc2_))), 0), dyn_index_set_in(&__0P_class, _t3, any_str(_t4), any_obj(_t5));
 		}
 	}
-	for (_l6 = any_keys(self->try), _i6 = 0; _l6 != NULL && _i6 < _l6->length; _i6++) {
+	for (_o6 = self->try, _d6 = as3_dictDeletes, _l6 = any_keys(_o6), _i6 = 0; _l6 != NULL && _i6 < _l6->length; _i6++) {
+		if (any_key_gone(_o6, _l6, _i6, _d6)) {
+			continue;
+		}
 		_loc2_ = any_coerce_str(List_get(_l6, _i6));
 		_loc3_ = any_to_num(dyn_get_site(&_dx23, &__0P_class, dyn_index_in(&__0P_class, self->try, any_str(_loc2_)), "count"));
 		if (any_to_bool(dyn_index_in(&__0P_class, self->switch_, any_str(AS3_CAT(_loc2_, __0P___3N))))) {

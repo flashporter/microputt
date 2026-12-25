@@ -323,26 +323,36 @@ static Any __c_fn4_thunk(void *_penv, int argc, const Any *argv);
 
 static const GameVT __c_gvt = {
 	.DisplayObject_contentRect = (void *)Sprite_contentRect,
-	.DisplayObject_contentBox = (void *)DisplayObject_contentBox,
+	.DisplayObject_contentBox = (void *)Sprite_contentBox,
+	.DisplayObject_solidRect = (void *)Sprite_solidRect,
 	.DisplayObject_renderContent = (void *)Sprite_renderContent,
 	.DisplayObject_sigOf = (void *)MovieClip_sigOf,
+	.DisplayObject_dropPictures = (void *)MovieClip_dropPictures,
 	.EventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
+	.DisplayObject_renderLayered = (void *)DisplayObjectContainer_renderLayered,
 	.EventDispatcher_eventParent = (void *)DisplayObject_eventParent,
 	.DisplayObject_addBounds = (void *)DisplayObjectContainer_addBounds,
+	.DisplayObject_addPoints = (void *)DisplayObjectContainer_addPoints,
 	.DisplayObject_get_width = (void *)DisplayObject_get_width,
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
 	.DisplayObject_contentHitTest = (void *)Sprite_contentHitTest,
 	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
-	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
+	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
+	.DisplayObject_underChildren = (void *)DisplayObjectContainer_underChildren,
 	.DisplayObject_mouseHitTest = (void *)DisplayObject_mouseHitTest,
+	.DisplayObject_staticText = (void *)DisplayObject_staticText,
 	.DisplayObject_renderTree = (void *)MovieClip_renderTree,
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
 	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
+	.DisplayObject_contentDrawn = (void *)Sprite_contentDrawn,
+	.DisplayObject_contentPolygons = (void *)Sprite_contentPolygons,
 	.DisplayObject_drawContent = (void *)Sprite_drawContent,
+	.DisplayObject_filterReach = (void *)DisplayObjectContainer_filterReach,
+	.InteractiveObject_tabByItself = (void *)Sprite_tabByItself,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
@@ -361,28 +371,40 @@ static const As3GcRef __c_gcRefs[] = {
 	{(uint16_t)offsetof(__c, _parent), 0},
 	{(uint16_t)offsetof(__c, loadedBy), 0},
 	{(uint16_t)offsetof(__c, blendMode), 0},
-	{(uint16_t)offsetof(__c, filters), 0},
+	{(uint16_t)offsetof(__c, ownFilters), 0},
 	{(uint16_t)offsetof(__c, scrollRect), 0},
 	{(uint16_t)offsetof(__c, opaqueBackground), 1},
 	{(uint16_t)offsetof(__c, accessibilityProperties), 1},
 	{(uint16_t)offsetof(__c, scale9Grid), 0},
 	{(uint16_t)offsetof(__c, _clipBd), 0},
 	{(uint16_t)offsetof(__c, _filterBd), 0},
+	{(uint16_t)offsetof(__c, _filterSrcBd), 0},
+	{(uint16_t)offsetof(__c, _filterLocBd), 0},
 	{(uint16_t)offsetof(__c, _cacheBd), 0},
 	{(uint16_t)offsetof(__c, _ct), 0},
+	{(uint16_t)offsetof(__c, _hitBox), 0},
+	{(uint16_t)offsetof(__c, holder), 0},
 	{(uint16_t)offsetof(__c, focusRect), 1},
 	{(uint16_t)offsetof(__c, contextMenu), 1},
+	{(uint16_t)offsetof(__c, accessibilityImplementation), 0},
 	{(uint16_t)offsetof(__c, _children), 0},
+	{(uint16_t)offsetof(__c, _outline), 0},
+	{(uint16_t)offsetof(__c, _still), 0},
 	{(uint16_t)offsetof(__c, hitArea), 0},
-	{(uint16_t)offsetof(__c, soundTransform), 1},
+	{(uint16_t)offsetof(__c, _soundTransform), 0},
 	{(uint16_t)offsetof(__c, _graphics), 0},
+	{(uint16_t)offsetof(__c, _dropTarget), 0},
 	{(uint16_t)offsetof(__c, _swfShow), 1},
 	{(uint16_t)offsetof(__c, _swfDraw), 1},
 	{(uint16_t)offsetof(__c, _labelNames), 0},
 	{(uint16_t)offsetof(__c, _labelFrames), 0},
+	{(uint16_t)offsetof(__c, _labelNow), 0},
 	{(uint16_t)offsetof(__c, _scripts), 1},
-	{(uint16_t)offsetof(__c, currentScene), 1},
-	{(uint16_t)offsetof(__c, scenes), 0},
+	{(uint16_t)offsetof(__c, _sceneNames), 0},
+	{(uint16_t)offsetof(__c, _swfDrop), 1},
+	{(uint16_t)offsetof(__c, _swfStream), 0},
+	{(uint16_t)offsetof(__c, _scenes), 0},
+	{(uint16_t)offsetof(__c, _sceneFrom), 0},
 	{(uint16_t)offsetof(__c, _null), 0},
 	{(uint16_t)offsetof(__c, clock), 0},
 	{(uint16_t)offsetof(__c, __5F), 0},
@@ -460,7 +482,7 @@ const As3Class __c_class = {
 	"__c", &MovieClip_class, (void *(*)(void))__c_new,
 	.gvt = &__c_gvt,
 	.gcRefs = __c_gcRefs,
-	.gcRefCount = 103,
+	.gcRefCount = 115,
 };
 
 __c *__c_new(void)
@@ -645,7 +667,7 @@ void __c_ctor(__c *self)
 	_env->up = NULL;
 	_env->self = self;
 	AS3_STORE_FIELD(As3List *, self, self->_null, List_new());
-	AS3_STORE_WB_ANY(self->__3O, any_obj(Dict_of(2, "n", any_obj(LIST(any_num(0), any_num(2), any_num(5), any_num(14), any_num(3), any_num(14), any_num(12), any_num(10), any_num(2), any_num(1), any_num(9), any_num(10), any_num(8), any_num(7), any_num(4), any_num(4))), "f", any_fn4(_env, (void *)__c_fn1, __c_fn1_thunk, 2))));
+	AS3_STORE_WB_ANY(self->__3O, any_obj(Dict_of(2, "n", any_obj(LIST_NUMS(0, 2, 5, 14, 3, 14, 12, 10, 2, 1, 9, 10, 8, 7, 4, 4)), "f", any_fn4(_env, (void *)__c_fn1, __c_fn1_thunk, 2))));
 	AS3_STORE_FIELD(__D *, self, self->__0K, __D_new());
 	AS3_STORE_FIELD(__5d *, self, self->__3e, __5d_new());
 	AS3_STORE_FIELD(As3List *, self, self->__0j, List_newLength(self->_else));
@@ -751,7 +773,7 @@ void __c_import(__c *self, MouseEvent *param1)
 {
 	Any _t1;
 	AS3_SELF(self);
-	AS3_NN(SimpleButton *, AS3_NN(__5d *, self->__3e)->__19)->visible = false;
+	as3_shown_bool(&AS3_NN(SimpleButton *, AS3_NN(__5d *, self->__3e)->__19)->visible, offsetof(SimpleButton, visible), false);
 	__3h___3l((_t1 = any_str(((__5P_inited ? (void)0 : __5P_static_init()), __5P___0X(832, (-167)))), any_obj(Dict_of(6, any_to_str(_t1), any_str(self->boardID), "score", any_num(self->_set), "showTableRank", any_bool(true), "res", any_str("494x300"), "width", any_num(480), "height", any_num(300)))));
 }
 
@@ -781,12 +803,12 @@ Any __c___r(__c *self, const char *param1, const char *param2, int32_t param3, N
 				self->final = ((self->final * ((1 - ((Number)0.06 / self->__h)))) + ((Number)(((Number)self->__2g / self->__27) * 0.5) / self->__h));
 				self->throw = ((self->__s - (9 * 0.8)) + (self->__27 * 0.8));
 			} else {
-				AS3_NN(MovieClip *, self->ball02)->visible = false;
-				AS3_NN(MovieClip *, self->__5g)->visible = false;
-				AS3_NN(MovieClip *, self->shadow01)->visible = false;
-				AS3_NN(MovieClip *, self->shadow02)->visible = false;
-				AS3_NN(MovieClip *, self->__2a)->x = (((self->__0w * self->cos_) - (self->__2A * self->sin_)) + self->__2H);
-				AS3_NN(MovieClip *, self->__2a)->y = ((((((self->__0w * self->sin_) + (self->__2A * self->cos_)) - self->__s)) * self->default_) + self->__1Z);
+				as3_shown_bool(&AS3_NN(MovieClip *, self->ball02)->visible, offsetof(MovieClip, visible), false);
+				as3_shown_bool(&AS3_NN(MovieClip *, self->__5g)->visible, offsetof(MovieClip, visible), false);
+				as3_shown_bool(&AS3_NN(MovieClip *, self->shadow01)->visible, offsetof(MovieClip, visible), false);
+				as3_shown_bool(&AS3_NN(MovieClip *, self->shadow02)->visible, offsetof(MovieClip, visible), false);
+				as3_shown_num(&AS3_NN(MovieClip *, self->__2a)->x, offsetof(MovieClip, x), (((self->__0w * self->cos_) - (self->__2A * self->sin_)) + self->__2H));
+				as3_shown_num(&AS3_NN(MovieClip *, self->__2a)->y, offsetof(MovieClip, y), ((((((self->__0w * self->sin_) + (self->__2A * self->cos_)) - self->__s)) * self->default_) + self->__1Z));
 				MovieClip_gotoAndPlay((MovieClip *)self->__2a, any_num(1), NULL);
 				if (param11 == 1) {
 					if (self->hole <= self->dynamic) {
@@ -804,7 +826,7 @@ Any __c___r(__c *self, const char *param1, const char *param2, int32_t param3, N
 					dyn_set_site(&_dx19, &__c_class, dyn_get_site(&_dx18, &__c_class, List_get(self->__e, self->hole), "points"), "text", any_str(""));
 					self->__08 = 0;
 					self->__4 = 0;
-					List_set(self->__5F, self->hole, any_num(self->_do));
+					List_setNum(self->__5F, self->hole, self->_do);
 					if (as3_streq(any_to_str(List_get(self->__4N, self->hole)), "")) {
 						List_set(self->__4N, self->hole, List_get(self->points, self->hole));
 					}
@@ -816,7 +838,7 @@ Any __c___r(__c *self, const char *param1, const char *param2, int32_t param3, N
 						self->__1w = (self->__04 - self->__C);
 						(__3b_for__inited ? (void)0 : __3b_for__static_init()), __3b_for____I();
 					}
-					self->__3u = AS3_INT(any_to_num(List_get(self->__1d, self->hole)));
+					self->__3u = AS3_INT(List_getNum(self->__1d, self->hole));
 					self->_do = 0;
 					self->use_ = 1;
 					self->__2z = AS3_INT(((self->__04 + param10) - 350));
@@ -1014,11 +1036,11 @@ void __c___25(__c *self, Event *volatile param1)
 			as3_throw(_try7.error);
 	}
 	(__b_inited ? (void)0 : __b_static_init()), __b_connect(self->__06, any_obj(DisplayObject_get_root((DisplayObject *)self)), onConnectError);
-	AS3_NN(SimpleButton *, AS3_NN(__5d *, self->__3e)->__A)->visible = false;
-	AS3_NN(SimpleButton *, AS3_NN(__5d *, self->__3e)->__5J)->visible = false;
-	AS3_NN(SimpleButton *, AS3_NN(__5d *, self->__3e)->__0m)->visible = false;
-	AS3_NN(SimpleButton *, AS3_NN(__5d *, self->__3e)->__19)->visible = false;
-	AS3_NN(SimpleButton *, AS3_NN(__5d *, self->__3e)->__2I)->visible = false;
+	as3_shown_bool(&AS3_NN(SimpleButton *, AS3_NN(__5d *, self->__3e)->__A)->visible, offsetof(SimpleButton, visible), false);
+	as3_shown_bool(&AS3_NN(SimpleButton *, AS3_NN(__5d *, self->__3e)->__5J)->visible, offsetof(SimpleButton, visible), false);
+	as3_shown_bool(&AS3_NN(SimpleButton *, AS3_NN(__5d *, self->__3e)->__0m)->visible, offsetof(SimpleButton, visible), false);
+	as3_shown_bool(&AS3_NN(SimpleButton *, AS3_NN(__5d *, self->__3e)->__19)->visible, offsetof(SimpleButton, visible), false);
+	as3_shown_bool(&AS3_NN(SimpleButton *, AS3_NN(__5d *, self->__3e)->__2I)->visible, offsetof(SimpleButton, visible), false);
 	__c___2M((__c *)self);
 	AS3_NN(MovieClip *, self->__2q)->mouseEnabled = false;
 	AS3_NN(MovieClip *, self->__2q)->mouseChildren = false;
@@ -1036,7 +1058,7 @@ void __c___25(__c *self, Event *volatile param1)
 	while (self->a <= self->dynamic) {
 		newInfotab = __1k_new();
 		List_push(AS3_NN(As3List *, self->__e), any_obj(newInfotab));
-		AS3_NN(__1k *, newInfotab)->alpha = self->__0W;
+		DisplayObject_set_alpha((DisplayObject *)newInfotab, self->__0W);
 		AS3_NN(TextField *, AS3_NN(__1k *, newInfotab)->inf)->mouseEnabled = false;
 		AS3_NN(MovieClip *, AS3_NN(__1k *, newInfotab)->boostup)->mouseEnabled = false;
 		AS3_NN(MovieClip *, AS3_NN(__1k *, newInfotab)->boostup)->mouseChildren = false;
@@ -1049,7 +1071,7 @@ void __c___25(__c *self, Event *volatile param1)
 		V_EventDispatcher_addEventListener(AS3_NN(__1k *, newInfotab)->tabside, MouseEvent_CLICK, any_fn(self, (void *)__c___4s), false, 0, false);
 		AS3_NN(link_ *, AS3_NN(__1k *, newInfotab)->tabside)->useHandCursor = true;
 		AS3_NN(link_ *, AS3_NN(__1k *, newInfotab)->tabside)->buttonMode = true;
-		AS3_NN(__1k *, newInfotab)->visible = false;
+		as3_shown_bool(&AS3_NN(__1k *, newInfotab)->visible, offsetof(__1k, visible), false);
 		DisplayObjectContainer_addChild((DisplayObjectContainer *)self, (DisplayObject *)newInfotab);
 		newFlag = __4L_new();
 		List_push(AS3_NN(As3List *, self->__2U), any_obj(newFlag));
@@ -1114,7 +1136,7 @@ void __c___25(__c *self, Event *volatile param1)
 	dyn_set_site(&_dx115, &__c_class, dyn_get_site(&_dx114, &__c_class, dyn_get_site(&_dx113, &__c_class, dyn_get_site(&_dx112, &__c_class, any_obj(AS3_NN(__5d *, self->__3e)->__T), "checkzone"), "checkpar"), "partext"), "embedFonts", any_bool(true));
 	dyn_set_site(&_dx117, &__c_class, dyn_get_site(&_dx116, &__c_class, any_obj(AS3_NN(__5d *, self->__3e)->true_), "partext"), "embedFonts", any_bool(true));
 	dyn_set_site(&_dx119, &__c_class, dyn_get_site(&_dx118, &__c_class, any_obj(AS3_NN(__5d *, self->__3e)->true_), "partext"), "text", any_str("adverputt.com"));
-	AS3_NN(MovieClip *, AS3_NN(__5d *, self->__3e)->true_)->visible = false;
+	as3_shown_bool(&AS3_NN(MovieClip *, AS3_NN(__5d *, self->__3e)->true_)->visible, offsetof(MovieClip, visible), false);
 	V_EventDispatcher_addEventListener(AS3_NN(__5d *, self->__3e)->__0m, MouseEvent_CLICK, any_fn(self, (void *)__c___5c), false, 0, true);
 	V_EventDispatcher_addEventListener(AS3_NN(__5d *, self->__3e)->__28, MouseEvent_CLICK, any_fn(self, (void *)__c___3j), false, 0, true);
 	V_EventDispatcher_addEventListener(AS3_NN(__5d *, self->__3e)->__19, MouseEvent_CLICK, any_fn(self, (void *)__c_import), false, 0, true);
@@ -1128,8 +1150,8 @@ void __c___25(__c *self, Event *volatile param1)
 	while (self->a <= self->_else) {
 		self->__3Z = (((Number)360 / self->_else) * self->a);
 		self->__q = ((Number)(self->__3Z * Math_PI) / 180);
-		_t11 = self->__53, _t12 = self->a, _t13 = (sin(self->__q) * self->__5G), List_set(_t11, _t12, any_num(_t13));
-		_t14 = self->__0j, _t15 = self->a, _t16 = (cos(self->__q) * self->__5G), List_set(_t14, _t15, any_num(_t16));
+		_t11 = self->__53, _t12 = self->a, _t13 = (sin(self->__q) * self->__5G), List_setNum(_t11, _t12, _t13);
+		_t14 = self->__0j, _t15 = self->a, _t16 = (cos(self->__q) * self->__5G), List_setNum(_t14, _t15, _t16);
 		++self->a;
 	}
 	self->a = 1;
@@ -1151,8 +1173,8 @@ void __c___25(__c *self, Event *volatile param1)
 	List_set(self->__1d, 4, any_num(3));
 	List_set(self->__1d, 5, any_num(4));
 	dyn_set_site(&_dx121, &__c_class, dyn_get_site(&_dx120, &__c_class, any_obj(AS3_NN(__5d *, self->__3e)->__2Y), "clock"), "embedFonts", any_bool(true));
-	AS3_NN(MovieClip *, self->arrow01)->scaleY = self->default_;
-	AS3_NN(MovieClip *, self->arrow02)->scaleY = self->default_;
+	as3_shown_num(&AS3_NN(MovieClip *, self->arrow01)->scaleY, offsetof(MovieClip, scaleY), self->default_);
+	as3_shown_num(&AS3_NN(MovieClip *, self->arrow02)->scaleY, offsetof(MovieClip, scaleY), self->default_);
 	AS3_NN(MovieClip *, self->arrow01)->mouseEnabled = false;
 	AS3_NN(MovieClip *, self->arrow01)->mouseChildren = false;
 	AS3_NN(MovieClip *, self->arrow02)->mouseEnabled = false;
@@ -1163,20 +1185,20 @@ void __c___25(__c *self, Event *volatile param1)
 	self->a = 1;
 	while (self->a <= 9) {
 		_t17 = self, AS3_STORE_FIELD(MovieClip *, AS3_NN(__c *, _t17), AS3_NN(__c *, _t17)->clip1, ((MovieClip *)as3_cast((void *)(DisplayObjectContainer_getChildByName((DisplayObjectContainer *)self, AS3_CAT("lev0", as3_num_str(self->a), "border"))), &MovieClip_class)));
-		AS3_NN(MovieClip *, self->clip1)->x = self->__3C;
-		AS3_NN(MovieClip *, self->clip1)->y = self->__2j;
-		AS3_NN(MovieClip *, self->clip1)->scaleX = self->__14;
-		AS3_NN(MovieClip *, self->clip1)->scaleY = self->__14;
-		AS3_NN(MovieClip *, self->clip1)->visible = false;
+		as3_shown_num(&AS3_NN(MovieClip *, self->clip1)->x, offsetof(MovieClip, x), self->__3C);
+		as3_shown_num(&AS3_NN(MovieClip *, self->clip1)->y, offsetof(MovieClip, y), self->__2j);
+		as3_shown_num(&AS3_NN(MovieClip *, self->clip1)->scaleX, offsetof(MovieClip, scaleX), self->__14);
+		as3_shown_num(&AS3_NN(MovieClip *, self->clip1)->scaleY, offsetof(MovieClip, scaleY), self->__14);
+		as3_shown_bool(&AS3_NN(MovieClip *, self->clip1)->visible, offsetof(MovieClip, visible), false);
 		_t18 = self, AS3_STORE_FIELD(MovieClip *, AS3_NN(__c *, _t18), AS3_NN(__c *, _t18)->clip1, ((MovieClip *)as3_cast((void *)(DisplayObjectContainer_getChildByName((DisplayObjectContainer *)self, AS3_CAT("lev0", as3_num_str(self->a)))), &MovieClip_class)));
-		AS3_NN(MovieClip *, self->clip1)->x = self->__3C;
-		AS3_NN(MovieClip *, self->clip1)->y = self->__2j;
-		AS3_NN(MovieClip *, self->clip1)->scaleX = self->__14;
-		AS3_NN(MovieClip *, self->clip1)->scaleY = self->__14;
-		AS3_NN(MovieClip *, self->clip1)->visible = false;
+		as3_shown_num(&AS3_NN(MovieClip *, self->clip1)->x, offsetof(MovieClip, x), self->__3C);
+		as3_shown_num(&AS3_NN(MovieClip *, self->clip1)->y, offsetof(MovieClip, y), self->__2j);
+		as3_shown_num(&AS3_NN(MovieClip *, self->clip1)->scaleX, offsetof(MovieClip, scaleX), self->__14);
+		as3_shown_num(&AS3_NN(MovieClip *, self->clip1)->scaleY, offsetof(MovieClip, scaleY), self->__14);
+		as3_shown_bool(&AS3_NN(MovieClip *, self->clip1)->visible, offsetof(MovieClip, visible), false);
 		++self->a;
 	}
-	AS3_NN(MovieClip *, self->ball01)->visible = false;
+	as3_shown_bool(&AS3_NN(MovieClip *, self->ball01)->visible, offsetof(MovieClip, visible), false);
 	self->a = 1;
 	while (self->a <= self->dynamic) {
 		_t19 = self->__2R, _t20 = self->a, _t21 = List_newLength(3), List_set(_t19, _t20, any_obj(_t21));
@@ -1215,17 +1237,17 @@ void __c___25(__c *self, Event *volatile param1)
 	AS3_NN(TextField *, AS3_NN(__5d *, self->__3e)->scores3)->embedFonts = true;
 	AS3_NN(TextField *, AS3_NN(__5d *, self->__3e)->scores4)->embedFonts = true;
 	AS3_NN(TextField *, AS3_NN(__5d *, self->__3e)->scores5)->embedFonts = true;
-	AS3_NN(MovieClip *, self->ball02)->visible = true;
+	as3_shown_bool(&AS3_NN(MovieClip *, self->ball02)->visible, offsetof(MovieClip, visible), true);
 	AS3_NN(MovieClip *, self->ball02)->mouseEnabled = false;
-	AS3_NN(MovieClip *, self->__5g)->visible = true;
+	as3_shown_bool(&AS3_NN(MovieClip *, self->__5g)->visible, offsetof(MovieClip, visible), true);
 	AS3_NN(MovieClip *, self->__5g)->mouseEnabled = false;
-	AS3_NN(MovieClip *, self->shadow01)->visible = true;
+	as3_shown_bool(&AS3_NN(MovieClip *, self->shadow01)->visible, offsetof(MovieClip, visible), true);
 	AS3_NN(MovieClip *, self->shadow01)->mouseEnabled = false;
-	AS3_NN(MovieClip *, self->shadow02)->visible = true;
+	as3_shown_bool(&AS3_NN(MovieClip *, self->shadow02)->visible, offsetof(MovieClip, visible), true);
 	AS3_NN(MovieClip *, self->shadow02)->mouseEnabled = false;
-	AS3_NN(__5d *, self->__3e)->visible = false;
-	AS3_NN(__D *, self->__0K)->visible = false;
-	AS3_NN(MovieClip *, self->catch)->visible = false;
+	as3_shown_bool(&AS3_NN(__5d *, self->__3e)->visible, offsetof(__5d, visible), false);
+	as3_shown_bool(&AS3_NN(__D *, self->__0K)->visible, offsetof(__D, visible), false);
+	as3_shown_bool(&AS3_NN(MovieClip *, self->catch)->visible, offsetof(MovieClip, visible), false);
 	dyn_set_site(&_dx135, &__c_class, any_obj(self->catch), "embedFonts", any_bool(true));
 	dyn_set_site(&_dx137, &__c_class, dyn_get_site(&_dx136, &__c_class, any_obj(self->catch), "text01"), "embedFonts", any_bool(true));
 	self->__1e = self->__4d;
@@ -1290,12 +1312,12 @@ Any __c___5u(__c *self)
 	self->__C = self->__04;
 	(__3b_for__inited ? (void)0 : __3b_for__static_init()), __3b_for____0q("game");
 	self->__2Q = 0;
-	self->__3u = AS3_INT(any_to_num(List_get(self->__1d, self->hole)));
+	self->__3u = AS3_INT(List_getNum(self->__1d, self->hole));
 	self->time_ = 0;
-	AS3_NN(MovieClip *, self->ball02)->visible = true;
-	AS3_NN(MovieClip *, self->__5g)->visible = true;
-	AS3_NN(MovieClip *, self->shadow01)->visible = true;
-	AS3_NN(MovieClip *, self->shadow02)->visible = true;
+	as3_shown_bool(&AS3_NN(MovieClip *, self->ball02)->visible, offsetof(MovieClip, visible), true);
+	as3_shown_bool(&AS3_NN(MovieClip *, self->__5g)->visible, offsetof(MovieClip, visible), true);
+	as3_shown_bool(&AS3_NN(MovieClip *, self->shadow01)->visible, offsetof(MovieClip, visible), true);
+	as3_shown_bool(&AS3_NN(MovieClip *, self->shadow02)->visible, offsetof(MovieClip, visible), true);
 	self->a = 1;
 	while (self->a <= self->dynamic) {
 		List_set(self->__5F, self->a, any_str(""));
@@ -1326,7 +1348,7 @@ void __c___3g(__c *self, Event *param1)
 	_t1 = self, AS3_NN(__c *, _t1)->__66 = (any_to_num(dyn_callv_site(&_dx150, &__c_class, dyn_get_site(&_dx149, &__c_class, any_obj(_loc3_), "HIGHSCORES"), "search", 1, (Any[]){any_str("yes")})) > (-1));
 	__c_swfTrace((__c *)self, AS3_CAT("scores enabled - ", as3_bool_str(self->__66)));
 	if (!self->__66) {
-		AS3_NN(SimpleButton *, AS3_NN(__5d *, self->__3e)->__28)->visible = false;
+		as3_shown_bool(&AS3_NN(SimpleButton *, AS3_NN(__5d *, self->__3e)->__28)->visible, offsetof(SimpleButton, visible), false);
 	}
 	dyn_set_site(&_dx153, &__c_class, dyn_get_site(&_dx152, &__c_class, List_get(self->__e, 1), "inf"), "text", dyn_get_site(&_dx151, &__c_class, any_obj(_loc3_), "LABEL01"));
 	dyn_set_site(&_dx156, &__c_class, dyn_get_site(&_dx155, &__c_class, List_get(self->__e, 1), "tabside"), "spon", dyn_get_site(&_dx154, &__c_class, any_obj(_loc3_), "LINK01"));
@@ -1422,7 +1444,7 @@ Any __c___3H(__c *self)
 		TextField_set_htmlText(AS3_NN(__5d *, self->__3e)->scores1, AS3_CAT(as3_str_add_any(TextField_get_htmlText(AS3_NN(__5d *, self->__3e)->scores1), List_get(self->__1d, self->a))));
 		if (self->a < self->hole) {
 			_t1 = self, AS3_STORE_FIELD(MovieClip *, AS3_NN(__c *, _t1), AS3_NN(__c *, _t1)->clip1, ((MovieClip *)as3_cast((void *)(DisplayObjectContainer_getChildByName((DisplayObjectContainer *)self->__3e, AS3_CAT("rank", as3_num_str(self->a)))), &MovieClip_class)));
-			MovieClip_gotoAndStop((MovieClip *)self->clip1, any_num((self->__1g + ((any_to_num(List_get(self->__5F, self->a)) - any_to_num(List_get(self->__1d, self->a)))))), NULL);
+			MovieClip_gotoAndStop((MovieClip *)self->clip1, any_num((self->__1g + ((List_getNum(self->__5F, self->a) - List_getNum(self->__1d, self->a))))), NULL);
 		}
 		TextField_set_htmlText(AS3_NN(__5d *, self->__3e)->scores3, AS3_CAT(as3_str_add_any(TextField_get_htmlText(AS3_NN(__5d *, self->__3e)->scores3), List_get(self->points, self->a))));
 		self->__11 = AS3_INT(any_to_num(any_add(any_num(self->__11), List_get(self->__1d, self->a))));
@@ -1463,7 +1485,7 @@ void __c___46(__c *self, MouseEvent *param1)
 		(__0h_inited ? (void)0 : __0h_static_init()), __0h___38("paper1", 0, 1, 0, 0, 0);
 	} else {
 		__c___2M((__c *)self);
-		AS3_NN(__D *, self->__0K)->visible = true;
+		as3_shown_bool(&AS3_NN(__D *, self->__0K)->visible, offsetof(__D, visible), true);
 		(__0h_inited ? (void)0 : __0h_static_init()), __0h___38("paper3", 0, 1, 0, 0, 0);
 	}
 }
@@ -1490,7 +1512,7 @@ void __c___1N(__c *self, MouseEvent *volatile param1)
 		else if (as3_is(any_to_inst(_try1.error), &Error_class)) {
 			Error *error = AS3_ANY_TO(Error *, _try1.error, &Error_class);
 			(void)error;
-			AS3_NN(MovieClip *, AS3_NN(__5d *, self->__3e)->true_)->visible = true;
+			as3_shown_bool(&AS3_NN(MovieClip *, AS3_NN(__5d *, self->__3e)->true_)->visible, offsetof(MovieClip, visible), true);
 		}
 		else
 			_try1_pass = true; /* no catch for this error: on to the next try, after finally */
@@ -1561,13 +1583,13 @@ void __c___5c(__c *self, MouseEvent *param1)
 {
 	AS3_SELF(self);
 	__c___5u((__c *)self);
-	AS3_NN(SimpleButton *, AS3_NN(__5d *, self->__3e)->__A)->visible = false;
-	AS3_NN(SimpleButton *, AS3_NN(__5d *, self->__3e)->__5J)->visible = false;
-	AS3_NN(SimpleButton *, AS3_NN(__5d *, self->__3e)->__0m)->visible = false;
-	AS3_NN(SimpleButton *, AS3_NN(__5d *, self->__3e)->__19)->visible = false;
+	as3_shown_bool(&AS3_NN(SimpleButton *, AS3_NN(__5d *, self->__3e)->__A)->visible, offsetof(SimpleButton, visible), false);
+	as3_shown_bool(&AS3_NN(SimpleButton *, AS3_NN(__5d *, self->__3e)->__5J)->visible, offsetof(SimpleButton, visible), false);
+	as3_shown_bool(&AS3_NN(SimpleButton *, AS3_NN(__5d *, self->__3e)->__0m)->visible, offsetof(SimpleButton, visible), false);
+	as3_shown_bool(&AS3_NN(SimpleButton *, AS3_NN(__5d *, self->__3e)->__19)->visible, offsetof(SimpleButton, visible), false);
 	MovieClip_gotoAndStop((MovieClip *)(AS3_NN(__5d *, self->__3e)->__2Y), any_num(1), NULL);
 	if (self->__66) {
-		AS3_NN(SimpleButton *, AS3_NN(__5d *, self->__3e)->__28)->visible = true;
+		as3_shown_bool(&AS3_NN(SimpleButton *, AS3_NN(__5d *, self->__3e)->__28)->visible, offsetof(SimpleButton, visible), true);
 	}
 	(__0h_inited ? (void)0 : __0h_static_init()), __0h___38("tear1", 0, 1, 0, 0, 0);
 	__c___2M((__c *)self);
@@ -1603,7 +1625,7 @@ void __c___5Q(__c *self, MouseEvent *param1)
 		__c___2M((__c *)self);
 		(__0h_inited ? (void)0 : __0h_static_init()), __0h___38("pencil1", 0, 0.6, 0, 0, 0);
 		__c___3H((__c *)self);
-		AS3_NN(__5d *, self->__3e)->visible = true;
+		as3_shown_bool(&AS3_NN(__5d *, self->__3e)->visible, offsetof(__5d, visible), true);
 	}
 }
 
@@ -1653,9 +1675,9 @@ void __c_swfTrace(__c *self, const char *param1)
 void __c___2M(__c *self)
 {
 	AS3_SELF(self);
-	AS3_NN(__5d *, self->__3e)->visible = false;
-	AS3_NN(__D *, self->__0K)->visible = false;
-	AS3_NN(MovieClip *, AS3_NN(__5d *, self->__3e)->true_)->visible = false;
+	as3_shown_bool(&AS3_NN(__5d *, self->__3e)->visible, offsetof(__5d, visible), false);
+	as3_shown_bool(&AS3_NN(__D *, self->__0K)->visible, offsetof(__D, visible), false);
+	as3_shown_bool(&AS3_NN(MovieClip *, AS3_NN(__5d *, self->__3e)->true_)->visible, offsetof(MovieClip, visible), false);
 	self->__4h = 0;
 }
 
@@ -1772,22 +1794,22 @@ void __c_each_(__c *self, TimerEvent *param1)
 	if (self->__2J > 0) {
 		(__0h_inited ? (void)0 : __0h_static_init()), __0h___38("pick", 0, 0.3, 0, 0, 5);
 	}
-	AS3_NN(MovieClip *, self->ball01)->x = ((self->__0w * self->__14) + self->__3C);
-	AS3_NN(MovieClip *, self->ball01)->y = ((self->__2A * self->__14) + self->__2j);
-	AS3_NN(MovieClip *, self->ball01)->scaleX = self->__14;
-	AS3_NN(MovieClip *, self->ball01)->scaleY = self->__14;
+	as3_shown_num(&AS3_NN(MovieClip *, self->ball01)->x, offsetof(MovieClip, x), ((self->__0w * self->__14) + self->__3C));
+	as3_shown_num(&AS3_NN(MovieClip *, self->ball01)->y, offsetof(MovieClip, y), ((self->__2A * self->__14) + self->__2j));
+	as3_shown_num(&AS3_NN(MovieClip *, self->ball01)->scaleX, offsetof(MovieClip, scaleX), self->__14);
+	as3_shown_num(&AS3_NN(MovieClip *, self->ball01)->scaleY, offsetof(MovieClip, scaleY), self->__14);
 	self->continue_ = (((self->__4g * self->cos_) - (self->__5 * self->sin_)) + self->__2H);
 	self->__4j = ((((((self->__4g * self->sin_) + (self->__5 * self->cos_)) - self->__32)) * self->default_) + self->__1Z);
 	self->__5L = (((self->__0w * self->cos_) - (self->__2A * self->sin_)) + self->__2H);
 	self->__w = ((((((self->__0w * self->sin_) + (self->__2A * self->cos_)) - self->throw)) * self->default_) + self->__1Z);
-	AS3_NN(MovieClip *, self->ball02)->x = self->__5L;
-	AS3_NN(MovieClip *, self->ball02)->y = (self->__w - self->__5_);
-	AS3_NN(MovieClip *, self->__5g)->x = (self->__5L - (((self->__5L - self->continue_)) * 0.5));
-	AS3_NN(MovieClip *, self->__5g)->y = ((self->__w - (((self->__w - self->__4j)) * 0.5)) - self->__5_);
-	AS3_NN(MovieClip *, self->shadow01)->x = self->__5L;
-	AS3_NN(MovieClip *, self->shadow01)->y = ((((((self->__0w * self->sin_) + (self->__2A * self->cos_)) - self->__s)) * self->default_) + self->__1Z);
-	AS3_NN(MovieClip *, self->shadow02)->x = self->__5L;
-	AS3_NN(MovieClip *, self->shadow02)->y = ((((((self->__0w * self->sin_) + (self->__2A * self->cos_)) - self->__s)) * self->default_) + self->__1Z);
+	as3_shown_num(&AS3_NN(MovieClip *, self->ball02)->x, offsetof(MovieClip, x), self->__5L);
+	as3_shown_num(&AS3_NN(MovieClip *, self->ball02)->y, offsetof(MovieClip, y), (self->__w - self->__5_));
+	as3_shown_num(&AS3_NN(MovieClip *, self->__5g)->x, offsetof(MovieClip, x), (self->__5L - (((self->__5L - self->continue_)) * 0.5)));
+	as3_shown_num(&AS3_NN(MovieClip *, self->__5g)->y, offsetof(MovieClip, y), ((self->__w - (((self->__w - self->__4j)) * 0.5)) - self->__5_));
+	as3_shown_num(&AS3_NN(MovieClip *, self->shadow01)->x, offsetof(MovieClip, x), self->__5L);
+	as3_shown_num(&AS3_NN(MovieClip *, self->shadow01)->y, offsetof(MovieClip, y), ((((((self->__0w * self->sin_) + (self->__2A * self->cos_)) - self->__s)) * self->default_) + self->__1Z));
+	as3_shown_num(&AS3_NN(MovieClip *, self->shadow02)->x, offsetof(MovieClip, x), self->__5L);
+	as3_shown_num(&AS3_NN(MovieClip *, self->shadow02)->y, offsetof(MovieClip, y), ((((((self->__0w * self->sin_) + (self->__2A * self->cos_)) - self->__s)) * self->default_) + self->__1Z));
 	if (self->__X && any_eq(__c__if((__c *)self, any_num(32)), any_bool(true))) {
 		if ((self->__62 == 0) && (self->__5e != 2)) {
 			self->__0w = self->__1f;
@@ -1807,9 +1829,9 @@ void __c_each_(__c *self, TimerEvent *param1)
 		self->__62 = 0;
 	}
 	if (self->__X && any_eq(__c__if((__c *)self, any_num(17)), any_bool(true))) {
-		AS3_NN(MovieClip *, self->catch)->visible = true;
+		as3_shown_bool(&AS3_NN(MovieClip *, self->catch)->visible, offsetof(MovieClip, visible), true);
 	} else {
-		AS3_NN(MovieClip *, self->catch)->visible = false;
+		as3_shown_bool(&AS3_NN(MovieClip *, self->catch)->visible, offsetof(MovieClip, visible), false);
 	}
 	if (self->__X && any_eq(__c__if((__c *)self, any_num(16)), any_bool(true))) {
 		Timer_set_delay(self->return_, 140);
@@ -1829,10 +1851,10 @@ void __c_each_(__c *self, TimerEvent *param1)
 		++self->a;
 	}
 	if (self->__5e == 2) {
-		AS3_NN(MovieClip *, self->ball02)->visible = false;
-		AS3_NN(MovieClip *, self->__5g)->visible = false;
-		AS3_NN(MovieClip *, self->shadow01)->visible = false;
-		AS3_NN(MovieClip *, self->shadow02)->visible = false;
+		as3_shown_bool(&AS3_NN(MovieClip *, self->ball02)->visible, offsetof(MovieClip, visible), false);
+		as3_shown_bool(&AS3_NN(MovieClip *, self->__5g)->visible, offsetof(MovieClip, visible), false);
+		as3_shown_bool(&AS3_NN(MovieClip *, self->shadow01)->visible, offsetof(MovieClip, visible), false);
+		as3_shown_bool(&AS3_NN(MovieClip *, self->shadow02)->visible, offsetof(MovieClip, visible), false);
 		self->__3T = 0;
 		if (((self->__2z > 0) && (self->__04 > self->__2z)) && (self->hole <= self->dynamic)) {
 			self->__2z = 0;
@@ -1843,10 +1865,10 @@ void __c_each_(__c *self, TimerEvent *param1)
 			(__0h_inited ? (void)0 : __0h_static_init()), __0h___4M(1);
 			(__0h_inited ? (void)0 : __0h_static_init()), __0h___38("pop", 0, (0.2 + (self->__0G * 0.03)), 0, 0, 2);
 			self->__02 = 0.6;
-			AS3_NN(MovieClip *, self->ball02)->visible = true;
-			AS3_NN(MovieClip *, self->__5g)->visible = true;
-			AS3_NN(MovieClip *, self->shadow01)->visible = true;
-			AS3_NN(MovieClip *, self->shadow02)->visible = true;
+			as3_shown_bool(&AS3_NN(MovieClip *, self->ball02)->visible, offsetof(MovieClip, visible), true);
+			as3_shown_bool(&AS3_NN(MovieClip *, self->__5g)->visible, offsetof(MovieClip, visible), true);
+			as3_shown_bool(&AS3_NN(MovieClip *, self->shadow01)->visible, offsetof(MovieClip, visible), true);
+			as3_shown_bool(&AS3_NN(MovieClip *, self->shadow02)->visible, offsetof(MovieClip, visible), true);
 		}
 	} else if (MovieClip_get_currentFrame(self->_var) != self->__41) {
 		MovieClip_gotoAndStop((MovieClip *)self->_var, any_num(self->__41), NULL);
@@ -1888,8 +1910,8 @@ void __c_each_(__c *self, TimerEvent *param1)
 			self->a = 1;
 			while (self->a <= 2) {
 				_t6 = self, AS3_STORE_FIELD(MovieClip *, AS3_NN(__c *, _t6), AS3_NN(__c *, _t6)->clip1, ((MovieClip *)as3_cast((void *)(DisplayObjectContainer_getChildByName((DisplayObjectContainer *)self, AS3_CAT("arrow0", as3_num_str(self->a)))), &MovieClip_class)));
-				AS3_NN(MovieClip *, self->clip1)->x = self->__5L;
-				AS3_NN(MovieClip *, self->clip1)->y = (self->__w - ((Number)self->__5_ / self->a));
+				as3_shown_num(&AS3_NN(MovieClip *, self->clip1)->x, offsetof(MovieClip, x), self->__5L);
+				as3_shown_num(&AS3_NN(MovieClip *, self->clip1)->y, offsetof(MovieClip, y), (self->__w - ((Number)self->__5_ / self->a)));
 				dyn_set_site(&_dx230, &__c_class, dyn_get_site(&_dx229, &__c_class, any_obj(self->clip1), "Atip"), "rotation", any_num(self->__0Y));
 				dyn_set_site(&_dx233, &__c_class, dyn_get_site(&_dx232, &__c_class, dyn_get_site(&_dx231, &__c_class, any_obj(self->clip1), "Atip"), "Apoint"), "scaleX", any_num(((((self->__1D * 1) + 50)) * 0.01)));
 				if (self->try_ > self->false_) {
@@ -1904,20 +1926,20 @@ void __c_each_(__c *self, TimerEvent *param1)
 				dyn_callv_site(&_dx254, &__c_class, dyn_get_site(&_dx253, &__c_class, dyn_get_site(&_dx252, &__c_class, any_obj(self->clip1), "Atip"), "Astick"), "gotoAndStop", 1, (Any[]){any_num(AS3_INT((((Number)100 / self->__2x) * self->try_)))});
 				dyn_set_site(&_dx257, &__c_class, dyn_get_site(&_dx256, &__c_class, dyn_get_site(&_dx255, &__c_class, any_obj(self->clip1), "Atip"), "Afull"), "scaleY", any_num(((((int64_t)self->__2x - 17)) * 0.01)));
 				dyn_set_site(&_dx260, &__c_class, dyn_get_site(&_dx259, &__c_class, dyn_get_site(&_dx258, &__c_class, any_obj(self->clip1), "Atip"), "Afull"), "alpha", any_num((self->__1D * 0.01)));
-				AS3_NN(MovieClip *, self->clip1)->visible = true;
+				as3_shown_bool(&AS3_NN(MovieClip *, self->clip1)->visible, offsetof(MovieClip, visible), true);
 				++self->a;
 			}
-			AS3_NN(MovieClip *, self->__2q)->visible = false;
+			as3_shown_bool(&AS3_NN(MovieClip *, self->__2q)->visible, offsetof(MovieClip, visible), false);
 		} else {
 			self->a = 1;
 			while (self->a <= 2) {
 				_t7 = self, AS3_STORE_FIELD(MovieClip *, AS3_NN(__c *, _t7), AS3_NN(__c *, _t7)->clip1, ((MovieClip *)as3_cast((void *)(DisplayObjectContainer_getChildByName((DisplayObjectContainer *)self, AS3_CAT("arrow0", as3_num_str(self->a)))), &MovieClip_class)));
-				AS3_NN(MovieClip *, self->clip1)->visible = false;
+				as3_shown_bool(&AS3_NN(MovieClip *, self->clip1)->visible, offsetof(MovieClip, visible), false);
 				++self->a;
 			}
-			AS3_NN(MovieClip *, self->__2q)->x = self->__5L;
-			AS3_NN(MovieClip *, self->__2q)->y = (self->__w - self->__5_);
-			AS3_NN(MovieClip *, self->__2q)->visible = true;
+			as3_shown_num(&AS3_NN(MovieClip *, self->__2q)->x, offsetof(MovieClip, x), self->__5L);
+			as3_shown_num(&AS3_NN(MovieClip *, self->__2q)->y, offsetof(MovieClip, y), (self->__w - self->__5_));
+			as3_shown_bool(&AS3_NN(MovieClip *, self->__2q)->visible, offsetof(MovieClip, visible), true);
 			if (((((!(self->__5U != 0) && (self->__0k == false)) && (self->__2y < 55)) && (self->__4h == 0)) && (AS3_NN(__5d *, self->__3e)->visible == false)) && (AS3_NN(__D *, self->__0K)->visible == false)) {
 				self->__4G = 1;
 				self->__1D = 1;
@@ -1998,8 +2020,8 @@ void __c_each_(__c *self, TimerEvent *param1)
 			TextField_set_text(AS3_NN(__5d *, self->__3e)->scores4, "");
 			dyn_callv_site(&_dx288, &__c_class, dyn_get_site(&_dx287, &__c_class, any_obj(AS3_NN(__5d *, self->__3e)->override), "boost"), "gotoAndStop", 1, (Any[]){any_num(100)});
 		}
-		AS3_NN(__5d *, self->__3e)->visible = true;
-		AS3_NN(SimpleButton *, AS3_NN(__5d *, self->__3e)->__28)->visible = false;
+		as3_shown_bool(&AS3_NN(__5d *, self->__3e)->visible, offsetof(__5d, visible), true);
+		as3_shown_bool(&AS3_NN(SimpleButton *, AS3_NN(__5d *, self->__3e)->__28)->visible, offsetof(SimpleButton, visible), false);
 		(__0h_inited ? (void)0 : __0h_static_init()), __0h___38("twang5", 0, 1.7, 0, 0, 0);
 		self->__1G = 0;
 	}
@@ -2015,12 +2037,12 @@ void __c_each_(__c *self, TimerEvent *param1)
 			MovieClip_gotoAndPlay((MovieClip *)(AS3_NN(__5d *, self->__3e)->override), any_num(2), NULL);
 			_t11 = dyn_get_site(&_dx293, &__c_class, dyn_get_site(&_dx292, &__c_class, dyn_get_site(&_dx291, &__c_class, any_obj(AS3_NN(__5d *, self->__3e)->override), "checkzone"), "checkpar"), "partext"), dyn_set_site(&_dx294, &__c_class, _t11, "text", any_str(__c___1t((__c *)self, self->__0u)));
 			(__0h_inited ? (void)0 : __0h_static_init()), __0h___38("poing1", 0, 0.5, 0, (-0.3), 0);
-			AS3_NN(SimpleButton *, AS3_NN(__5d *, self->__3e)->__A)->visible = true;
-			AS3_NN(SimpleButton *, AS3_NN(__5d *, self->__3e)->__5J)->visible = true;
-			AS3_NN(SimpleButton *, AS3_NN(__5d *, self->__3e)->__0m)->visible = true;
-			AS3_NN(SimpleButton *, AS3_NN(__5d *, self->__3e)->__2I)->visible = true;
+			as3_shown_bool(&AS3_NN(SimpleButton *, AS3_NN(__5d *, self->__3e)->__A)->visible, offsetof(SimpleButton, visible), true);
+			as3_shown_bool(&AS3_NN(SimpleButton *, AS3_NN(__5d *, self->__3e)->__5J)->visible, offsetof(SimpleButton, visible), true);
+			as3_shown_bool(&AS3_NN(SimpleButton *, AS3_NN(__5d *, self->__3e)->__0m)->visible, offsetof(SimpleButton, visible), true);
+			as3_shown_bool(&AS3_NN(SimpleButton *, AS3_NN(__5d *, self->__3e)->__2I)->visible, offsetof(SimpleButton, visible), true);
 			if (self->__66) {
-				AS3_NN(SimpleButton *, AS3_NN(__5d *, self->__3e)->__19)->visible = true;
+				as3_shown_bool(&AS3_NN(SimpleButton *, AS3_NN(__5d *, self->__3e)->__19)->visible, offsetof(SimpleButton, visible), true);
 			}
 			self->__4o = 0;
 		}
@@ -2066,9 +2088,9 @@ void __c_each_(__c *self, TimerEvent *param1)
 			if ((((self->__4z < 0.08) && (Math_abs(self->__0G) < 0.8)) && (self->throw == self->__s)) && (self->__3T == 0)) {
 				self->__5e = 0;
 			}
-			AS3_NN(MovieClip *, self->arrow01)->visible = false;
-			AS3_NN(MovieClip *, self->arrow02)->visible = false;
-			AS3_NN(MovieClip *, self->__2q)->visible = false;
+			as3_shown_bool(&AS3_NN(MovieClip *, self->arrow01)->visible, offsetof(MovieClip, visible), false);
+			as3_shown_bool(&AS3_NN(MovieClip *, self->arrow02)->visible, offsetof(MovieClip, visible), false);
+			as3_shown_bool(&AS3_NN(MovieClip *, self->__2q)->visible, offsetof(MovieClip, visible), false);
 			self->__0G -= ((Number)0.7 / self->__h);
 			self->throw += ((Number)self->__0G / self->__h);
 			if (self->throw > (self->__s + 100)) {
@@ -2193,8 +2215,8 @@ void __c_each_(__c *self, TimerEvent *param1)
 			self->__3L = 0;
 			self->a = 1;
 			while (self->a <= self->_else) {
-				self->__2B = any_to_num(List_get(self->__53, self->a));
-				self->__23 = any_to_num(List_get(self->__0j, self->a));
+				self->__2B = List_getNum(self->__53, self->a);
+				self->__23 = List_getNum(self->__0j, self->a);
 				self->b = 1;
 				while (self->b <= 9) {
 					if (self->__1v == self->b) {
@@ -2227,8 +2249,8 @@ void __c_each_(__c *self, TimerEvent *param1)
 				self->__0D = 0;
 			}
 		}
-		AS3_NN(MovieClip *, self->shadow01)->alpha = (((1 - (((self->throw - self->__s)) * 0.024))) * self->finally);
-		AS3_NN(MovieClip *, self->shadow02)->alpha = ((((1 - (((self->throw - self->__s)) * 0.024))) * self->finally) * 0.4);
+		DisplayObject_set_alpha((DisplayObject *)self->shadow01, (((1 - (((self->throw - self->__s)) * 0.024))) * self->finally));
+		DisplayObject_set_alpha((DisplayObject *)self->shadow02, ((((1 - (((self->throw - self->__s)) * 0.024))) * self->finally) * 0.4));
 		++self->__1V;
 	}
 	_t20 = self, AS3_STORE_FIELD(ColorTransform *, AS3_NN(__c *, _t20), AS3_NN(__c *, _t20)->__4p, as3_copy((ColorTransform[]){{self->__02, self->__02, self->__02, 1, 0, 0, 0, 0}}, sizeof(ColorTransform)));
@@ -2251,9 +2273,9 @@ void __c_each_(__c *self, TimerEvent *param1)
 		self->__64 = 0;
 		dyn_set_site(&_dx300, &__c_class, dyn_get_site(&_dx299, &__c_class, any_obj(self->catch), "text01"), "text", any_num(self->__3x));
 	}
-	if (((AS3_NN(MovieClip *, self->__2e)->alpha > 0) && (self->bgready == true)) && ((self->__04 - self->__C) > 1500)) {
+	if (((DisplayObject_get_alpha((DisplayObject *)self->__2e) > 0) && (self->bgready == true)) && ((self->__04 - self->__C) > 1500)) {
 		AS3_NN(MovieClip *, self->__2e)->mouseEnabled = false;
-		AS3_NN(MovieClip *, self->__2e)->alpha -= 0.1;
+		DisplayObject_set_alpha((DisplayObject *)self->__2e, (DisplayObject_get_alpha((DisplayObject *)self->__2e) - 0.1));
 		if (self->__0o == false) {
 			(__0h_inited ? (void)0 : __0h_static_init()), __0h___38("smallbell2", 0, 1, 0, 0, 0);
 			self->__0o = true;
@@ -2304,7 +2326,7 @@ static Any __c_fn2(__c___25_env *_penv, Event *param1)
 		bool _try1_pass = false;
 		as3_try_enter(&_try1);
 		if (setjmp(_try1.jb) == 0) {
-			DisplayObjectContainer_addChild((DisplayObjectContainer *)self->in, AS3_ANY_TO(DisplayObject *, dyn_get_site(&_dx24, &__c_class, AS3_NN(Event *, e)->target, "content"), &DisplayObject_class));
+			DisplayObjectContainer_addChild((DisplayObjectContainer *)self->in, ((DisplayObject *)any_cast(dyn_get_site(&_dx24, &__c_class, AS3_NN(Event *, e)->target, "content"), &DisplayObject_class)));
 			dyn_set_site(&_dx26, &__c_class, dyn_get_site(&_dx25, &__c_class, AS3_NN(Event *, e)->target, "content"), "width", any_num(494));
 			dyn_set_site(&_dx28, &__c_class, dyn_get_site(&_dx27, &__c_class, AS3_NN(Event *, e)->target, "content"), "height", any_num(300));
 			as3_try_leave();

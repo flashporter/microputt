@@ -8,6 +8,7 @@ const As3Class SwfChunk_class = {
 	"SwfChunk", NULL, (void *(*)(void))SwfChunk_new,
 	.gcRefs = SwfChunk_gcRefs,
 	.gcRefCount = 1,
+	.qualified = "flash.display::SwfChunk",
 };
 
 SwfChunk *SwfChunk_new(void)

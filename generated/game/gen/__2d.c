@@ -32,6 +32,7 @@ const As3Class __2d_class = {
 	.gvt = &__2d_gvt,
 	.gcRefs = __2d_gcRefs,
 	.gcRefCount = 8,
+	.qualified = "__3b::__2d",
 };
 
 __2d *__2d_new(const char *param1, Any param2)
@@ -115,7 +116,7 @@ void __2d___2m(__2d *self, SecurityErrorEvent *param1)
 {
 	const char *_t1;
 	AS3_SELF(self);
-	__2d___1B((__2d *)self, (_t1 = IOErrorEvent_IO_ERROR, IOErrorEvent_new(_t1, false, false, AS3_CAT("security error: ", Event_toString((Event *)param1)), 0)));
+	__2d___1B((__2d *)self, (_t1 = IOErrorEvent_IO_ERROR, IOErrorEvent_new(_t1, false, false, AS3_CAT("security error: ", V_Event_toString(param1)), 0)));
 }
 
 void __2d___R(__2d *self)

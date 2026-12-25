@@ -9,6 +9,7 @@ const As3Class ObjectEncoding_class = {
 	"ObjectEncoding", NULL, (void *(*)(void))ObjectEncoding_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "flash.net::ObjectEncoding",
 };
 
 ObjectEncoding *ObjectEncoding_new(void)

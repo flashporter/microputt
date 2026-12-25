@@ -1,41 +1,62 @@
 as2c report
-classes written: 206
+classes written: 243
 parse errors: 0
 
-classes not linked (nothing the document classes reach names them; the Flash compiler leaves them out): 147
+classes not linked (nothing the document classes reach names them; the Flash compiler leaves them out): 251
   Accessibility
   AccessibilityProperties
+  ActivityEvent
   AntiAliasType
-  AsyncErrorEvent
   AudioPlaybackMode
-  BevelFilter
+  Avm1Flash
   BitmapDataChannel
   BitmapFilterQuality
   BitmapFilterType
   BlendMode
-  BlurFilter
+  BreakOpportunity
+  CFFHinting
+  CSMSettings
+  Camera
   CapsStyle
-  ColorMatrixFilter
-  Context3DCompareMode
-  Context3DTextureFormat
+  Clipboard
+  ClipboardFormats
+  Collator
+  CollatorMode
+  ContentElement
+  Context3DBufferUsage
+  Context3DClearMask
+  Context3DFillMode
+  Context3DRenderMode
   ContextMenu
   ContextMenuBuiltInItems
+  ContextMenuClipboardItems
   ContextMenuEvent
   ContextMenuItem
-  ConvolutionFilter
+  CurrencyFormatter
+  CurrencyParseResult
+  DataEvent
   DatagramSocket
+  DateTimeFormatter
+  DateTimeNameContext
+  DateTimeNameStyle
+  DateTimeStyle
   DebugPathDisplay
   DefinitionError
+  DeleteObjectSample
+  DigitCase
+  DigitWidth
   DisplacementMapFilter
-  DropShadowFilter
+  EastAsianJustifier
   ElementFormat
   EvalError
   ExtensionContext
   ExternalInterface
   File
   FileFilter
+  FileListEvent
   FileMode
   FileReference
+  FileReferenceList
   FileStream
   FlxAnim
   FlxBasic
@@ -67,53 +88,77 @@ classes not linked (nothing the document classes reach names them; the Flash com
   FlxTimer
   FlxU
   FlxWindow
-  FocusEvent
   FontDescription
   FontLookup
+  FontMetrics
   FontPosture
   FontStyle
   FontType
   FontWeight
   FrameRecord
+  FullScreenEvent
   GameInput
-  GlowFilter
-  GradientBevelFilter
-  GradientGlowFilter
-  GradientType
+  GraphicElement
   GridFitType
+  GroupElement
+  ISearchableText
+  ISimpleTextSelection
   Input
-  InterpolationMethod
   InvalidSWFError
+  JPEGLoaderContext
   JSON
   JSONParser
   JointStyle
+  JustificationStyle
+  Kerning
   Keyboard
+  KeyboardType
+  LastOperationStatus
+  LigatureLevel
+  LineJustification
   LineScaleMode
-  LoaderContext
+  LocaleData
+  LocaleID
   Log
   MemoryError
+  Microphone
+  MicrophoneEnhancedMode
   Mouse
   MouseCursor
   MouseCursorData
   MouseRecord
   Multitouch
   MultitouchInputMode
+  NationalDigitsType
   NativeApplication
   NativeProcess
   NativeProcessExitEvent
   NativeProcessStartupInfo
+  NetConnection
   NetStatusEvent
-  Orientation3D
+  NetStream
+  NewObjectSample
+  NumberFormatter
+  NumberParseResult
   Perf
   PixelSnapping
-  QName
+  PrintJob
+  PrintJobOptions
+  PrintJobOrientation
+  RenderingMode
+  Responder
+  Sample
   ScriptTimeoutError
-  SecurityDomain
+  SecureSocket
+  SecurityPanel
   ShaderFilter
-  ShaderInput
   ShaderJob
-  ShaderParameter
-  SpreadMethod
+  ShaderPrecision
+  Socket
+  SoundAsset
+  SoundCodec
+  SpaceJustifier
+  StackFrame
   StackOverflowError
   StageAlign
   StageDisplayState
@@ -121,40 +166,99 @@ classes not linked (nothing the document classes reach names them; the Flash com
   StageOrientationEvent
   StageQuality
   StageScaleMode
+  StageVideoEvent
+  StringTools
+  SyncEvent
   SyntaxError
   System
   SystemIdleMode
+  TabAlignment
+  TabStop
+  TextBaseline
   TextBlock
+  TextColorType
+  TextDisplayMode
   TextElement
   TextFieldAutoSize
   TextFormatAlign
+  TextJustifier
   TextLine
+  TextLineCreationResult
+  TextLineLetters
+  TextLineMirrorRegion
+  TextLineValidity
+  TextRenderer
+  TextRotation
   TimerManager
   TouchEvent
   TransformGestureEvent
   TriangleCulling
+  TypographicCase
   URLStream
   Utils3D
   VCR
   VerifyError
-  Video
+  VideoEvent
+  VideoStatus
   Vis
   Watch
   WatchEntry
+  XMLDocument
   XMLNode
+  XMLNodeType
+  XMLSocket
   flash_ui_Keyboard
   flash_ui_Mouse
+  pkgfn_casi32
   pkgfn_clearInterval
+  pkgfn_clearSamples
   pkgfn_clearTimeout
+  pkgfn_enterDebugger
+  pkgfn_fscommand
+  pkgfn_getClassByAlias
+  pkgfn_getGetterInvocationCount
+  pkgfn_getInvocationCount
+  pkgfn_getLexicalScopes
+  pkgfn_getMasterString
+  pkgfn_getMemberNames
+  pkgfn_getSampleCount
+  pkgfn_getSamples
+  pkgfn_getSavedThis
+  pkgfn_getSetterInvocationCount
+  pkgfn_getSize
+  pkgfn_isGetterSetter
+  pkgfn_lf32
+  pkgfn_lf64
+  pkgfn_li16
+  pkgfn_li32
+  pkgfn_li8
+  pkgfn_mfence
+  pkgfn_nameAt
+  pkgfn_nextIndex
+  pkgfn_pauseSampling
   pkgfn_registerClassAlias
+  pkgfn_sampleInternalAllocs
   pkgfn_sendToURL
   pkgfn_setInterval
+  pkgfn_setSamplerCallback
   pkgfn_setTimeout
+  pkgfn_sf32
+  pkgfn_sf64
+  pkgfn_si16
+  pkgfn_si32
+  pkgfn_si8
+  pkgfn_startSampling
+  pkgfn_stopSampling
+  pkgfn_sxi1
+  pkgfn_sxi16
+  pkgfn_sxi8
+  pkgfn_valueAt
+  pkgvar__lists
 
 class lookups by a name made at run time (a class only such a name reaches is not linked above, as the Flash compiler does; one the original SWF had: port.json "translated": {"keep": [names]}): 4
-  Loader.as:130: return getDefinitionByName(name) as Class;
-  ApplicationDomain.as:25: return getDefinitionByName(name);
-  ApplicationDomain.as:31: return getDefinitionByName(name) != null;
+  Loader.as:145: return getDefinitionByName(name) as Class;
+  ApplicationDomain.as:26: return getDefinitionByName(name);
+  ApplicationDomain.as:32: return getDefinitionByName(name) != null;
   §_-0h§.as:63: var _loc7_:Class = getDefinitionByName(param1) as Class;
 
 classes that crashed the tool: 0
@@ -165,5 +269,15 @@ untranslated places (AS2C_TODO): 0
 
 engine functions that are called but not declared in the engine headers: 0
 
-member names used on untyped values (dyn_get/dyn_set/dyn_call): 204
-  Afull Apoint Astick Atip DELETE GAMENAME GAMEURL GET HEAD HIGHSCORES L06 LABEL01 LABEL02 LABEL03 LABEL04 LABEL05 LINK01 LINK02 LINK03 LINK04 LINK05 MESSAGE OPTIONS POST PUT UTC _mochiad_ctr_failed a add addChild addEventListener align alpha api_token api_url api_version apply args audio1_btn audio2_btn b boardID boost boostup border c callProperty callbackID callbackMethod callbackObject callee cancel checkpar checkzone clear click clip clock close color cols confirm_btn connect constructor consumable content count currentFrame d damps default deleteProperty dynamic embedFonts enterFrame error errorCode event f flag font get getChildByName getDescendants getProperty gotoAndPlay gotoAndStop handshake hasProperty height here hitTestPoint hole id id3 inc indent index inf init input invert isAttribute item key keyDown lang lastIndexOf lc leading length lev04 lev05 lev06 lev07 lev08 listenLC loader loaderInfo loaderURL m mochiad_options mouseDown mouseMove mouseUp n name newChannel nextName nextNameIndex nextValue num numChildren object onClose onDisplay onError onEvent onReceive op open options os over parameters partext play points privateProperties properties push put ramps rank removeEventListener render restart_btn rotation rows s scaleX scaleY score search send servURL servicesURL setChildIndex setProperty size soundTransform splice split spon stage status stop substring subtract sync tabside tag target text text01 text02 text03 textnum title toString type unload up useHandCursor value visible vorts w widget width x y z zone
+member names used on untyped values (dyn_get/dyn_set/dyn_call): 250
+  ALPHANUMERIC_FULL ALPHANUMERIC_HALF Afull Apoint Astick Atip CHINESE DELETE GAMENAME GAMEURL GET HEAD HIGHSCORES JAPANESE_HIRAGANA JAPANESE_KATAKANA_FULL JAPANESE_KATAKANA_HALF KOREAN L06 LABEL01 LABEL02 LABEL03 LABEL04 LABEL05 LINK01 LINK02 LINK03 LINK04 LINK05 MESSAGE OPTIONS POST PUT UNKNOWN UTC _mochiad_ctr_failed a activate add addChild addEventListener align alpha api_token api_url api_version apply args audio1_btn audio2_btn b boardID bold boost boostup border bubbles c callProperty callbackID callbackMethod callbackObject callee cancel cancelable checkpar checkzone clamp clear click clip clock close color cols confirm_btn connect constructor consumable content copy count currentFrame cut d damps default deleteProperty display dynamic embedFonts end enterFrame error errorCode event eventPhase f face flag font fontFamily fontSize fontStyle fontWeight full get getChildByName getDescendants getProperty gotoAndPlay gotoAndStop handshake hasProperty height here hitTestPoint hole id id3 inc indent index inf init inner input interpolationMethod invert italic item keep kerning key keyDown lang lastIndexOf lc leading left length letterSpacing lev04 lev05 lev06 lev07 lev08 listenLC loader loaderInfo loaderURL m marginLeft marginRight mochiad_options mouseDown mouseMove mouseUp n name nearest newChannel nextName nextNameIndex nextValue num numChildren object onClose onDisplay onError onEvent onReceive one op open options os over parameters partext picture play points privateProperties properties push put ramps rank removeEventListener removed render repeat restart_btn right rotation rows s scaleX scaleY score search send servURL servicesURL set setChildIndex setProperty size sound soundTransform splice split spon spreadMethod stage status stop substring subtract sync tabside tag target text text01 text02 text03 textAlign textDecoration textIndent textnum title toString true type underline unload up useHandCursor value visible vorts w widget width x y z zone
+
+faults on the 3DS (faults.py): 1 will be wrong or slow, 5 to look at
+  SPEED
+    !! hit tests: §_-c§.as:2096  hitTestPoint, loops 3, ifs 2: each against each
+          TIMER > __c.each_
+     * text layout: §_-c§.as:1212  htmlText, loops 1, ifs 1: texts laid out in a loop (and 1 more there)
+          TIMER > __c.each_ > __c.__3H
+  WAITING
+     * looks at its own address: §_-3b§/§_-b§.as:269  loaderURL: a site lock? port.json "url" is NOT set (and 1 more there)
+     * looks at its own address: §_-c§.as:768  url: a site lock? port.json "url" is NOT set

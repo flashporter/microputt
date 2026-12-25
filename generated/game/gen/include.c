@@ -24,6 +24,7 @@ const As3Class include_class = {
 	.gvt = &include_gvt,
 	.gcRefs = include_gcRefs,
 	.gcRefCount = 2,
+	.qualified = "__3b::include",
 };
 
 include *include_new(void)

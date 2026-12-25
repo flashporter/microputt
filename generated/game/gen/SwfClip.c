@@ -12,6 +12,9 @@ int32_t SwfClip_BACK_OFF = 30;
 int32_t SwfClip_bakes = 0;
 int32_t SwfClip_SPARES = 64;
 int32_t SwfClip_cameBack = 0;
+SwfPlace *SwfClip__read;
+As3List *SwfClip__states;
+int32_t SwfClip_AHEAD = 50;
 
 static const As3GcRef SwfClip_gcRefs[] = {
 	{(uint16_t)offsetof(SwfClip, _target), 0},
@@ -19,12 +22,14 @@ static const As3GcRef SwfClip_gcRefs[] = {
 	{(uint16_t)offsetof(SwfClip, _shown), 0},
 	{(uint16_t)offsetof(SwfClip, _at), 0},
 	{(uint16_t)offsetof(SwfClip, _spare), 0},
+	{(uint16_t)offsetof(SwfClip, _stream), 0},
 	{(uint16_t)offsetof(SwfClip, _chunks), 0},
 };
 const As3Class SwfClip_class = {
 	"SwfClip", NULL, NULL,
 	.gcRefs = SwfClip_gcRefs,
-	.gcRefCount = 6,
+	.gcRefCount = 7,
+	.qualified = "flash.display::SwfClip",
 };
 
 SwfClip *SwfClip_new(Sprite *target, SwfCharacter *c)
@@ -43,30 +48,15 @@ void SwfClip_ctor(SwfClip *self, Sprite *target, SwfCharacter *c)
 	AS3_STORE_FIELD(Sprite *, self, self->_target, target);
 	AS3_STORE_FIELD(SwfCharacter *, self, self->_c, c);
 	if (as3_is((void *)target, &MovieClip_class)) {
-		MovieClip_setSwfTimeline((MovieClip *)(AS3_AS((void *)target, MovieClip)), (int32_t)(List_length(AS3_NN(As3List *, AS3_NN(SwfCharacter *, c)->frames))), AS3_NN(SwfCharacter *, c)->labelNames, AS3_NN(SwfCharacter *, c)->labelFrames, any_fn(self, (void *)SwfClip_show));
-		MovieClip_setSwfDraw((MovieClip *)(AS3_AS((void *)target, MovieClip)), any_fn(self, (void *)SwfClip_draw));
-		MovieClip_setSwfQuiet((MovieClip *)(AS3_AS((void *)target, MovieClip)), !(SwfClip_named(c)));
+		if (AS3_NN(SwfCharacter *, c)->stream > 0) {
+			AS3_STORE_FIELD(SwfStream *, self, self->_stream, SwfStream_new(AS3_AS((void *)target, MovieClip), AS3_NN(SwfCharacter *, c)->id, AS3_NN(SwfCharacter *, c)->stream));
+		}
+		MovieClip_setSwfTimeline((MovieClip *)(AS3_AS((void *)target, MovieClip)), AS3_NN(SwfFrames *, SwfCharacter_get_frames(c))->length, AS3_NN(SwfCharacter *, c)->labelNames, AS3_NN(SwfCharacter *, c)->labelFrames, any_fn(self, (void *)SwfClip_show), AS3_NN(SwfCharacter *, c)->sceneNames, AS3_NN(SwfCharacter *, c)->sceneFrames);
+		MovieClip_setSwfDraw((MovieClip *)(AS3_AS((void *)target, MovieClip)), any_fn(self, (void *)SwfClip_draw), any_fn(self, (void *)SwfClip_dropPictures));
+		MovieClip_setSwfQuiet((MovieClip *)(AS3_AS((void *)target, MovieClip)), !(AS3_NN(SwfFrames *, SwfCharacter_get_frames(c))->named));
 	} else {
 		SwfClip_show((SwfClip *)self, 1);
 	}
-}
-
-/* does a frame of the timeline give an instance a name (the code may reach it)? */
-bool SwfClip_named(SwfCharacter *c)
-{
-	int32_t f = 0;
-	As3List *places = NULL;
-	int32_t i = 0;
-	for (f = 0; (int64_t)f < (int64_t)(List_length(AS3_NN(As3List *, AS3_NN(SwfCharacter *, c)->frames))); f++) {
-		places = ((As3List *)List_getObj(AS3_NN(SwfCharacter *, c)->frames, f));
-		for (i = 0; (int64_t)i < (int64_t)(List_length(AS3_NN(As3List *, places))); i++) {
-			if (AS3_NN(SwfPlace *, (AS3_AS(any_to_inst(List_get(places, i)), SwfPlace)))->name != NULL) {
-				return true;
-			}
-		}
-	}
-	return false;
-	return false;
 }
 
 /* MovieClip.renderTree: true when the clip has drawn its children (some as pictures) */
@@ -111,8 +101,9 @@ bool SwfClip_draw(SwfClip *self, BitmapData *target, Matrix *m, ColorTransform *
 	while ((int64_t)(List_length(AS3_NN(As3List *, self->_chunks))) > (int64_t)count) {
 		List_pop(AS3_NN(As3List *, self->_chunks));
 	}
+	DisplayObject_keepsLayers((DisplayObject *)self->_target);
 	above = DisplayObject_blendFromAbove;
-	if (!as3_streq(AS3_NN(Sprite *, self->_target)->blendMode, "normal") && !as3_streq(AS3_NN(Sprite *, self->_target)->blendMode, "layer")) {
+	if ((!as3_streq(AS3_NN(Sprite *, self->_target)->blendMode, "normal") && !as3_streq(AS3_NN(Sprite *, self->_target)->blendMode, "layer")) && ((void *)DisplayObject_blendDone != (void *)self->_target)) {
 		DisplayObject_blendFromAbove = AS3_NN(Sprite *, self->_target)->blendMode;
 	}
 	mx = (*((DisplayObject_inited ? (void)0 : DisplayObject_static_init()), &DisplayObject__scratchMx));
@@ -136,6 +127,22 @@ bool SwfClip_draw(SwfClip *self, BitmapData *target, Matrix *m, ColorTransform *
 	DisplayObject_blendFromAbove = above;
 	return true;
 	return false;
+}
+
+/* MovieClip.dropPictures */
+void SwfClip_dropPictures(SwfClip *self)
+{
+	SwfChunk *chunk = NULL;
+	uint32_t _i1;
+	As3List *_l1;
+	AS3_SELF(self);
+	for (_l1 = list_values(self->_chunks), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+		if (!list_has_item(_l1, _i1))
+			continue;
+		chunk = AS3_ITEM_TO(SwfChunk *, List_get(_l1, _i1), List_getObj(_l1, _i1), &SwfChunk_class);
+		AS3_STORE_FIELD(BitmapData *, AS3_NN(SwfChunk *, chunk), AS3_NN(SwfChunk *, chunk)->picture, NULL);
+		AS3_NN(SwfChunk *, chunk)->ready = false;
+	}
 }
 
 /* is the run from..to a picture now? Made when it has looked the same for STILL draws */
@@ -197,14 +204,15 @@ bool SwfClip_bake(SwfClip *self, SwfChunk *chunk, int32_t from, int32_t to, Numb
 	Number left = NAN;
 	Number top = NAN;
 	BitmapData *made = NULL;
+	bool again = false;
+	int32_t pw = 0;
+	int32_t ph = 0;
 	const char *above = NULL;
 	Number _t1;
 	int32_t _t2;
 	Rectangle _t3;
-	int32_t _t4;
-	int32_t _t5;
-	BitmapData *_t6;
-	Matrix *_t7;
+	BitmapData *_t4;
+	Matrix *_t5;
 	AS3_SELF(self);
 	b = DisplayObjectContainer_rangeBounds((DisplayObjectContainer *)self->_target, from, to);
 	w = 0;
@@ -216,10 +224,10 @@ bool SwfClip_bake(SwfClip *self, SwfChunk *chunk, int32_t from, int32_t to, Numb
 	left = 0;
 	top = 0;
 	if (b != NULL) {
-		left = as3_floor((any_to_num(List_get(b, 0)) * sx));
-		top = as3_floor((any_to_num(List_get(b, 1)) * sy));
-		w = AS3_INT(((ceil((any_to_num(List_get(b, 2)) * sx)) - left) + 2));
-		h = AS3_INT(((ceil((any_to_num(List_get(b, 3)) * sy)) - top) + 2));
+		left = as3_floor((List_getNum(b, 0) * sx));
+		top = as3_floor((List_getNum(b, 1) * sy));
+		w = AS3_INT(((ceil((List_getNum(b, 2) * sx)) - left) + 2));
+		h = AS3_INT(((ceil((List_getNum(b, 3) * sy)) - top) + 2));
 	}
 	if (((b == NULL) || (((Number)w * h) > SwfClip_BAKE_MAX)) || (((((Number)w * h) > SwfClip_EMPTY_SMALL) && (_t1 = ((Number)w * h), (_t1 > (((_t2 = SwfClip_EMPTY, (_t2 * SwfClip_drawnArea((SwfClip *)self, from, to))) * sx) * sy)))))) {
 		AS3_NN(SwfChunk *, chunk)->still = 0;
@@ -234,18 +242,33 @@ bool SwfClip_bake(SwfClip *self, SwfChunk *chunk, int32_t from, int32_t to, Numb
 	/* (a bitmap that is a little larger does: its texture is the same, and the sizes of a run that animates differ by */
 	/* a few pixels from one picture to the next; so the sizes are rounded up to 16) */
 	made = AS3_NN(SwfChunk *, chunk)->picture;
-	if ((((made != NULL) && (made->width >= w)) && (made->height >= h)) && (((Number)made->width * made->height) <= ((((Number)2 * w) * h) + 4096))) {
-		_t3 = Rectangle_new(0, 0, made->width, made->height), BitmapData_fillRect((BitmapData *)made, _t3, 0);
-	} else {
-		if (made != NULL) {
+	again = ((((made != NULL) && (made->width >= w)) && (made->height >= h)) && (((Number)made->width * made->height) <= ((((Number)2 * w) * h) + 4096)));
+	pw = AS3_INT((again ? made->width : (ceil(((Number)w / 16)) * 16)));
+	ph = AS3_INT((again ? made->height : (ceil(((Number)h / 16)) * 16)));
+	if (made != NULL) {
+		if (again) {
+			_t3 = Rectangle_new(0, 0, pw, ph), BitmapData_fillRect((BitmapData *)made, _t3, 0);
+		} else {
+			/* (its pixels can go here: asked for below) */
 			BitmapData_dispose((BitmapData *)made);
 		}
-		made = (_t4 = AS3_INT((ceil(((Number)w / 16)) * 16)), _t5 = AS3_INT((ceil(((Number)h / 16)) * 16)), BitmapData_new(_t4, _t5, true, 0));
+	}
+	if (!(NativePicture_roomFor(pw, ph))) {
+		if (again) {
+			BitmapData_dispose((BitmapData *)made);
+		}
+		AS3_STORE_FIELD(BitmapData *, AS3_NN(SwfChunk *, chunk), AS3_NN(SwfChunk *, chunk)->picture, NULL);
+		AS3_NN(SwfChunk *, chunk)->still = 0;
+		AS3_NN(SwfChunk *, chunk)->skip = SwfClip_BACK_OFF;
+		return false;
+	}
+	if (!again) {
+		made = BitmapData_new(pw, ph, true, 0);
 	}
 	self->_baking = true;
 	above = DisplayObject_blendFromAbove;
 	DisplayObject_blendFromAbove = NULL;
-	_t6 = made, _t7 = as3_copy((Matrix[]){{sx, 0, 0, sy, ((-(AS3_NN(SwfChunk *, chunk)->ox)) * sx), ((-(AS3_NN(SwfChunk *, chunk)->oy)) * sy)}}, sizeof(Matrix)), DisplayObjectContainer_renderRange((DisplayObjectContainer *)self->_target, _t6, _t7, NULL, from, to);
+	_t4 = made, _t5 = as3_copy((Matrix[]){{sx, 0, 0, sy, ((-(AS3_NN(SwfChunk *, chunk)->ox)) * sx), ((-(AS3_NN(SwfChunk *, chunk)->oy)) * sy)}}, sizeof(Matrix)), DisplayObjectContainer_renderRange((DisplayObjectContainer *)self->_target, _t4, _t5, NULL, from, to);
 	DisplayObject_blendFromAbove = above;
 	self->_baking = false;
 	AS3_STORE_FIELD(BitmapData *, AS3_NN(SwfChunk *, chunk), AS3_NN(SwfChunk *, chunk)->picture, made);
@@ -276,7 +299,7 @@ Number SwfClip_drawnArea(SwfClip *self, int32_t from, int32_t to)
 	}
 	while ((int64_t)(List_length(AS3_NN(As3List *, open))) > (int64_t)0) {
 		o = AS3_ANY_TO(DisplayObject *, List_pop(AS3_NN(As3List *, open)), &DisplayObject_class);
-		if ((!(AS3_NN(DisplayObject *, o)->visible) || (AS3_NN(DisplayObject *, o)->alpha <= 0)) || DisplayObject_isMaskObject((DisplayObject *)o)) {
+		if ((!(AS3_NN(DisplayObject *, o)->visible) || (DisplayObject_get_alpha(o) <= 0)) || DisplayObject_isMaskObject((DisplayObject *)o)) {
 			continue;
 		}
 		if (as3_is((void *)o, &DisplayObjectContainer_class) && (DisplayObjectContainer_get_numChildren((AS3_AS((void *)o, DisplayObjectContainer))) > 0)) {
@@ -297,55 +320,76 @@ void SwfClip_show(SwfClip *self, int32_t frame)
 {
 	int32_t i = 0;
 	int32_t j = 0;
+	int32_t at = 0;
 	SwfLive *live = NULL;
+	SwfFrames *all = NULL;
 	SwfPlace *e = NULL;
-	As3List *gone = NULL;
-	As3List *changed = NULL;
+	bool next = false;
 	As3List *state = NULL;
 	int32_t f = 0;
+	int32_t next1 = 0;
 	As3List *heard = NULL;
-	Number _t1;
-	Number _t2;
+	int32_t last = 0;
+	int32_t to = 0;
+	As3List *_t1;
+	int32_t _t2;
+	Number _t3;
+	Number _t4;
 	AS3_SELF(self);
 	if (frame == self->_frame) {
 		return;
 	}
+	all = SwfCharacter_get_frames(self->_c);
+	e = ((SwfClip__read != NULL) ? SwfClip__read : SwfPlace_new());
+	SwfClip__read = NULL;
+	next = ((frame == ((int64_t)self->_frame + 1)) && (frame > 1));
 	if (frame == ((int64_t)self->_frame + 1)) {
 		/* the next frame: its changes */
-		gone = ((As3List *)any_to_obj(List_getN(AS3_NN(SwfCharacter *, self->_c)->taken, (Number)(((int64_t)frame - 1)))));
-		for (i = 0; (int64_t)i < (int64_t)(List_length(AS3_NN(As3List *, gone))); i++) {
-			SwfClip_take((SwfClip *)self, AS3_INT(any_to_num(List_get(gone, i))));
+		for (i = 0, j = SwfFrames_gone((SwfFrames *)all, (int32_t)(uint32_t)(((int64_t)frame - 1))); i < j; i++) {
+			SwfClip_take((SwfClip *)self, SwfFrames_goneDepth((SwfFrames *)all, (int32_t)(uint32_t)(((int64_t)frame - 1)), i));
 		}
-		changed = ((As3List *)any_to_obj(List_getN(AS3_NN(SwfCharacter *, self->_c)->frames, (Number)(((int64_t)frame - 1)))));
-		for (j = 0; (int64_t)j < (int64_t)(List_length(AS3_NN(As3List *, changed))); j++) {
-			SwfClip_place((SwfClip *)self, AS3_ITEM_TO(SwfPlace *, List_get(changed, j), List_getObj(changed, j), &SwfPlace_class));
+		at = SwfFrames_first((SwfFrames *)all, (int32_t)(uint32_t)(((int64_t)frame - 1)));
+		for (j = SwfFrames_count((SwfFrames *)all, (int32_t)(uint32_t)(((int64_t)frame - 1))); j > 0; j--) {
+			at = SwfFrames_read((SwfFrames *)all, e, at);
+			e = SwfClip_place((SwfClip *)self, e);
 		}
 	} else {
 		/* any other frame: what all the frames up to it have placed, kept by depth */
-		state = List_new();
+		/* (where the placement is in the bytes, 0: nothing) */
+		state = ((SwfClip__states != NULL) ? SwfClip__states : List_new());
+		SwfClip__states = NULL;
 		for (f = 0; f < frame; f++) {
-			gone = ((As3List *)List_getObj(AS3_NN(SwfCharacter *, self->_c)->taken, f));
-			for (i = 0; (int64_t)i < (int64_t)(List_length(AS3_NN(As3List *, gone))); i++) {
-				dyn_index_set_in(&SwfClip_class, any_obj(state), List_get(gone, i), any_obj(NULL));
+			for (i = 0, j = SwfFrames_gone((SwfFrames *)all, f); i < j; i++) {
+				_t1 = state, _t2 = SwfFrames_goneDepth((SwfFrames *)all, f, i), List_set(_t1, _t2, any_num(0));
 			}
-			changed = ((As3List *)List_getObj(AS3_NN(SwfCharacter *, self->_c)->frames, f));
-			for (j = 0; (int64_t)j < (int64_t)(List_length(AS3_NN(As3List *, changed))); j++) {
-				List_set(state, AS3_NN(SwfPlace *, (AS3_AS(any_to_inst(List_get(changed, j)), SwfPlace)))->depth, List_get(changed, j));
+			at = SwfFrames_first((SwfFrames *)all, f);
+			for (j = SwfFrames_count((SwfFrames *)all, f); j > 0; j--) {
+				next1 = SwfFrames_head((SwfFrames *)all, e, at);
+				List_setNum(state, AS3_NN(SwfPlace *, e)->depth, at);
+				at = next1;
 			}
 		}
-		for (_t1 = ((int64_t)(List_length(AS3_NN(As3List *, self->_shown))) - 1), i = AS3_INT(_t1), _t1; i >= 0; i--) {
+		for (_t3 = ((int64_t)(List_length(AS3_NN(As3List *, self->_shown))) - 1), i = AS3_INT(_t3), _t3; i >= 0; i--) {
 			live = AS3_ITEM_TO(SwfLive *, List_get(self->_shown, i), List_getObj(self->_shown, i), &SwfLive_class);
-			e = AS3_ITEM_TO(SwfPlace *, List_get(state, AS3_NN(SwfPlace *, AS3_NN(SwfLive *, live)->place)->depth), List_getObj(state, AS3_NN(SwfPlace *, AS3_NN(SwfLive *, live)->place)->depth), &SwfPlace_class);
-			if (((e == NULL) || (AS3_NN(SwfPlace *, e)->id != AS3_NN(SwfPlace *, AS3_NN(SwfLive *, live)->place)->id)) || (AS3_NN(SwfPlace *, e)->key != AS3_NN(SwfPlace *, AS3_NN(SwfLive *, live)->place)->key)) {
+			at = AS3_INT(List_getNum(state, AS3_NN(SwfPlace *, AS3_NN(SwfLive *, live)->place)->depth));
+			if (at > 0) {
+				SwfFrames_head((SwfFrames *)all, e, at);
+			}
+			if (((at == 0) || (AS3_NN(SwfPlace *, e)->id != AS3_NN(SwfPlace *, AS3_NN(SwfLive *, live)->place)->id)) || (AS3_NN(SwfPlace *, e)->key != AS3_NN(SwfPlace *, AS3_NN(SwfLive *, live)->place)->key)) {
 				SwfClip_take((SwfClip *)self, AS3_NN(SwfPlace *, AS3_NN(SwfLive *, live)->place)->depth);
 			}
 		}
 		for (j = 0; (int64_t)j < (int64_t)(List_length(AS3_NN(As3List *, state))); j++) {
-			if (!any_is_null(List_get(state, j))) {
-				SwfClip_place((SwfClip *)self, AS3_ITEM_TO(SwfPlace *, List_get(state, j), List_getObj(state, j), &SwfPlace_class));
+			at = AS3_INT(List_getNum(state, j));
+			if (at > 0) {
+				SwfFrames_read((SwfFrames *)all, e, at);
+				e = SwfClip_place((SwfClip *)self, e);
 			}
 		}
+		List_setLength(state, 0, ANY_UNDEF);
+		SwfClip__states = state;
 	}
+	SwfClip__read = e;
 	self->_frame = frame;
 	if (AS3_NN(SwfCharacter *, self->_c)->clips) {
 		SwfClip_mask((SwfClip *)self);
@@ -353,15 +397,26 @@ void SwfClip_show(SwfClip *self, int32_t frame)
 	if (self->_changed) {
 		self->_changed = false;
 		if (as3_is((void *)self->_target, &MovieClip_class)) {
-			_t2 = (SwfClip_onlyPictures((SwfClip *)self) ? ((AS3_NN(SwfCharacter *, self->_c)->id * 2.3) + (frame * 0.0137)) : 0), MovieClip_setSwfLook((MovieClip *)(AS3_AS((void *)self->_target, MovieClip)), _t2, (int32_t)(List_length(AS3_NN(As3List *, self->_shown))));
+			_t4 = (SwfClip_onlyPictures((SwfClip *)self) ? ((AS3_NN(SwfCharacter *, self->_c)->id * 2.3) + (frame * 0.0137)) : 0), MovieClip_setSwfLook((MovieClip *)(AS3_AS((void *)self->_target, MovieClip)), _t4, (int32_t)(List_length(AS3_NN(As3List *, self->_shown))));
 		}
 	}
 	heard = ((As3List *)any_to_obj(((AS3_NN(SwfCharacter *, self->_c)->sounds != NULL) ? List_getN(AS3_NN(SwfCharacter *, self->_c)->sounds, (Number)(((int64_t)frame - 1))) : any_obj(NULL))));
 	if (heard != NULL) {
 		for (i = 0; (int64_t)i < (int64_t)(List_length(AS3_NN(As3List *, heard))); i++) {
-			(SwfTimeline_inited ? (void)0 : SwfTimeline_static_init()), SwfTimeline_startSound(AS3_INT(any_to_num(dyn_index_in(&SwfClip_class, List_get(heard, i), any_num(0)))), AS3_INT(any_to_num(dyn_index_in(&SwfClip_class, List_get(heard, i), any_num(1)))), AS3_INT(any_to_num(dyn_index_in(&SwfClip_class, List_get(heard, i), any_num(2)))));
+			(SwfTimeline_inited ? (void)0 : SwfTimeline_static_init()), SwfTimeline_startSound(AS3_INT(any_to_num(dyn_index_in(&SwfClip_class, List_get(heard, i), any_num(0)))), AS3_INT(any_to_num(dyn_index_in(&SwfClip_class, List_get(heard, i), any_num(1)))), AS3_INT(any_to_num(dyn_index_in(&SwfClip_class, List_get(heard, i), any_num(2)))), NULL);
 		}
 	}
+	if (self->_stream != NULL) {
+		SwfStream_entered((SwfStream *)self->_stream, frame, next);
+	}
+	/* The pictures of the next AHEAD frames. Not after a jump: most clips stop on the frame they start with. Playing on, */
+	/* the first frame looks at all of them, then only the last is new */
+	last = AS3_NN(SwfFrames *, all)->length;
+	to = (int32_t)(uint32_t)(((int64_t)frame + SwfClip_AHEAD));
+	if (next && ((!self->_looked || (to <= last)))) {
+		SwfCharacter_look((SwfCharacter *)self->_c, AS3_INT((self->_looked ? (Number)(((int64_t)to - 1)) : frame)), ((to < last) ? to : last));
+	}
+	self->_looked = next;
 }
 
 /* are the things shown now all ones that never change by themselves? */
@@ -373,20 +428,33 @@ bool SwfClip_onlyPictures(SwfClip *self)
 		return false;
 	}
 	for (i = 0; (int64_t)i < (int64_t)(List_length(AS3_NN(As3List *, self->_shown))); i++) {
-		if (!(SwfCharacter_comesBack((SwfCharacter *)((SwfTimeline_inited ? (void)0 : SwfTimeline_static_init()), SwfTimeline_character(AS3_NN(SwfPlace *, AS3_NN(SwfLive *, (AS3_AS(any_to_inst(List_get(self->_shown, i)), SwfLive)))->place)->id))))) {
+		if (!(SwfClip_comesBack(AS3_NN(SwfPlace *, AS3_NN(SwfLive *, (AS3_AS(any_to_inst(List_get(self->_shown, i)), SwfLive)))->place)->id)) || (AS3_NN(SwfPlace *, AS3_NN(SwfLive *, (AS3_AS(any_to_inst(List_get(self->_shown, i)), SwfLive)))->place)->filters != NULL)) {
 			return false;
 		}
 	}
+	/* (a filter reaches out of the picture's bounds: such a child is not put into one) */
 	return true;
 	return false;
 }
 
-/* a placement that is new or changed: the object is made, or moved when it is the same one */
-void SwfClip_place(SwfClip *self, SwfPlace *e)
+/* (a frame of an embedded video has no character of its own: Hack Slash Crawl, Bite Jacker) */
+bool SwfClip_comesBack(int32_t id)
 {
+	SwfCharacter *c = NULL;
+	c = ((SwfTimeline_inited ? (void)0 : SwfTimeline_static_init()), SwfTimeline_character(id));
+	return ((c != NULL) && SwfCharacter_comesBack((SwfCharacter *)c));
+	return false;
+}
+
+/* a placement that is new or changed: the object is made, or moved when it is the same one. e stays with the object; the */
+/* next placement can be read into what is returned */
+SwfPlace *SwfClip_place(SwfClip *self, SwfPlace *e)
+{
+	SwfPlace *before = NULL;
 	SwfLive *live = NULL;
 	DisplayObject *made = NULL;
 	AS3_SELF(self);
+	before = NULL;
 	live = AS3_ITEM_TO(SwfLive *, List_get(self->_at, AS3_NN(SwfPlace *, e)->depth), List_getObj(self->_at, AS3_NN(SwfPlace *, e)->depth), &SwfLive_class);
 	if ((live != NULL) && (((AS3_NN(SwfPlace *, e)->id != AS3_NN(SwfPlace *, AS3_NN(SwfLive *, live)->place)->id) || (AS3_NN(SwfPlace *, e)->key != AS3_NN(SwfPlace *, AS3_NN(SwfLive *, live)->place)->key)))) {
 		SwfClip_take((SwfClip *)self, AS3_NN(SwfPlace *, e)->depth);
@@ -398,13 +466,14 @@ void SwfClip_place(SwfClip *self, SwfPlace *e)
 		if (live != NULL) {
 			made = AS3_NN(SwfLive *, live)->object;
 		} else {
-			made = ((SwfTimeline_inited ? (void)0 : SwfTimeline_static_init()), SwfTimeline_create(AS3_NN(SwfPlace *, e)->id));
+			made = ((SwfTimeline_inited ? (void)0 : SwfTimeline_static_init()), SwfTimeline_create(AS3_NN(SwfPlace *, e)->id, (DisplayObjectContainer *)self->_target));
 			if (made == NULL) {
-				return;
+				return e;
 			}
 			live = SwfLive_new();
 			AS3_STORE_FIELD(DisplayObject *, AS3_NN(SwfLive *, live), AS3_NN(SwfLive *, live)->object, made);
 		}
+		before = AS3_NN(SwfLive *, live)->place;
 		AS3_STORE_FIELD(SwfPlace *, AS3_NN(SwfLive *, live), AS3_NN(SwfLive *, live)->place, e);
 		(SwfTimeline_inited ? (void)0 : SwfTimeline_static_init()), SwfTimeline_placeOn(made, e);
 		if (AS3_NN(SwfPlace *, e)->clipDepth > 0) {
@@ -418,11 +487,16 @@ void SwfClip_place(SwfClip *self, SwfPlace *e)
 				dyn_index_set_in(&SwfClip_class, any_obj(self->_target), any_str(AS3_NN(SwfPlace *, e)->field), any_obj(made));
 			}
 		}
-	} else if (AS3_NN(SwfLive *, live)->place != e) {
+	} else if (AS3_NN(SwfPlace *, AS3_NN(SwfLive *, live)->place)->at != AS3_NN(SwfPlace *, e)->at) {
 		self->_changed = true;
-		(SwfTimeline_inited ? (void)0 : SwfTimeline_static_init()), SwfTimeline_moveOn(AS3_NN(SwfLive *, live)->object, AS3_NN(SwfLive *, live)->place, e);
+		before = AS3_NN(SwfLive *, live)->place;
+		(SwfTimeline_inited ? (void)0 : SwfTimeline_static_init()), SwfTimeline_moveOn(AS3_NN(SwfLive *, live)->object, before, e);
 		AS3_STORE_FIELD(SwfPlace *, AS3_NN(SwfLive *, live), AS3_NN(SwfLive *, live)->place, e);
+	} else {
+		return e;
 	}
+	return ((before != NULL) ? before : SwfPlace_new());
+	return NULL;
 }
 
 /* the object at a depth goes */
@@ -437,12 +511,12 @@ void SwfClip_take(SwfClip *self, int32_t depth)
 	}
 	self->_changed = true;
 	DisplayObject_set_mask(AS3_NN(SwfLive *, live)->object, NULL);
-	mine = ((void *)DisplayObject_get_parent(AS3_NN(SwfLive *, live)->object) == (void *)self->_target);
+	mine = ((void *)AS3_NN(DisplayObject *, AS3_NN(SwfLive *, live)->object)->_parent == (void *)self->_target);
 	SwfClip_remove((SwfClip *)self, live);
 	List_spliceDrop(AS3_NN(As3List *, self->_shown), List_indexOf(AS3_NN(As3List *, self->_shown), any_obj(live)), 1, NULL);
 	List_set(self->_at, depth, any_obj(NULL));
 	/* (an object the program gave a listener or put somewhere else is the program's) */
-	if ((((((mine && (self->_spares < SwfClip_SPARES)) && (AS3_NN(SwfPlace *, AS3_NN(SwfLive *, live)->place)->name == NULL)) && (AS3_NN(SwfPlace *, AS3_NN(SwfLive *, live)->place)->clipDepth == 0)) && (DisplayObject_get_parent(AS3_NN(SwfLive *, live)->object) == NULL)) && !(EventDispatcher_hasListeners((EventDispatcher *)(AS3_NN(SwfLive *, live)->object)))) && SwfCharacter_comesBack((SwfCharacter *)((SwfTimeline_inited ? (void)0 : SwfTimeline_static_init()), SwfTimeline_character(AS3_NN(SwfPlace *, AS3_NN(SwfLive *, live)->place)->id)))) {
+	if ((((((mine && (self->_spares < SwfClip_SPARES)) && (AS3_NN(SwfPlace *, AS3_NN(SwfLive *, live)->place)->name == NULL)) && (AS3_NN(SwfPlace *, AS3_NN(SwfLive *, live)->place)->clipDepth == 0)) && (AS3_NN(DisplayObject *, AS3_NN(SwfLive *, live)->object)->_parent == NULL)) && !(EventDispatcher_hasListeners((EventDispatcher *)(AS3_NN(SwfLive *, live)->object)))) && SwfClip_comesBack(AS3_NN(SwfPlace *, AS3_NN(SwfLive *, live)->place)->id)) {
 		if (self->_spare == NULL) {
 			AS3_STORE_FIELD(As3List *, self, self->_spare, List_new());
 		}
@@ -456,17 +530,32 @@ void SwfClip_take(SwfClip *self, int32_t depth)
 SwfLive *SwfClip_again(SwfClip *self, SwfPlace *e)
 {
 	SwfLive *before = NULL;
+	SwfLive *like = NULL;
+	SwfLive *beforeLike = NULL;
 	SwfLive *live = NULL;
+	bool other = false;
+	SwfCharacter *c = NULL;
 	AS3_SELF(self);
 	if (((self->_spare == NULL) || (AS3_NN(SwfPlace *, e)->name != NULL)) || (AS3_NN(SwfPlace *, e)->clipDepth > 0)) {
 		return NULL;
 	}
 	before = NULL;
+	like = NULL;
+	beforeLike = NULL;
 	for (live = AS3_ITEM_TO(SwfLive *, List_get(self->_spare, AS3_NN(SwfPlace *, e)->depth), List_getObj(self->_spare, AS3_NN(SwfPlace *, e)->depth), &SwfLive_class); live != NULL; live = AS3_NN(SwfLive *, live)->spare) {
 		if (AS3_NN(SwfPlace *, AS3_NN(SwfLive *, live)->place)->id == AS3_NN(SwfPlace *, e)->id) {
 			break;
 		}
+		if ((like == NULL) && SwfClip_becomes(AS3_NN(SwfPlace *, AS3_NN(SwfLive *, live)->place)->id, AS3_NN(SwfPlace *, e)->id)) {
+			like = live;
+			beforeLike = before;
+		}
 		before = live;
+	}
+	other = (live == NULL);
+	if (other) {
+		live = like;
+		before = beforeLike;
 	}
 	if (live == NULL) {
 		return NULL;
@@ -478,14 +567,40 @@ SwfLive *SwfClip_again(SwfClip *self, SwfPlace *e)
 	}
 	AS3_STORE_FIELD(SwfLive *, AS3_NN(SwfLive *, live), AS3_NN(SwfLive *, live)->spare, NULL);
 	self->_spares--;
-	if ((DisplayObject_get_parent(AS3_NN(SwfLive *, live)->object) != NULL) || EventDispatcher_hasListeners((EventDispatcher *)(AS3_NN(SwfLive *, live)->object))) {
+	if ((AS3_NN(DisplayObject *, AS3_NN(SwfLive *, live)->object)->_parent != NULL) || EventDispatcher_hasListeners((EventDispatcher *)(AS3_NN(SwfLive *, live)->object))) {
 		return NULL;
 	}
 	/* the program has taken it meanwhile */
+	if (other) {
+		c = ((SwfTimeline_inited ? (void)0 : SwfTimeline_static_init()), SwfTimeline_character(AS3_NN(SwfPlace *, e)->id));
+		if ((AS3_NN(SwfCharacter *, c)->kind == SwfCharacter_TILED) || (AS3_NN(SwfCharacter *, c)->form != SwfCharacter_FORM_MORPH)) {
+			SwfCharacter_now((SwfCharacter *)c);
+		}
+		/* (as SwfTimeline.create) */
+		SwfShape_become((SwfShape *)(AS3_AS((void *)AS3_NN(SwfLive *, live)->object, SwfShape)), c);
+	}
 	DisplayObject_asNew((DisplayObject *)(AS3_NN(SwfLive *, live)->object));
 	SwfClip_cameBack++;
 	return live;
 	return NULL;
+}
+
+/* two pictures that are the same kind of object (SwfTimeline.create) */
+bool SwfClip_becomes(int32_t id, int32_t other)
+{
+	SwfCharacter *a = NULL;
+	SwfCharacter *b = NULL;
+	int32_t _t1;
+	a = ((SwfTimeline_inited ? (void)0 : SwfTimeline_static_init()), SwfTimeline_character(id));
+	b = ((SwfTimeline_inited ? (void)0 : SwfTimeline_static_init()), SwfTimeline_character(other));
+	return (((((a != NULL) && (b != NULL)) && (((AS3_NN(SwfCharacter *, a)->kind == SwfCharacter_PICTURE) || (AS3_NN(SwfCharacter *, a)->kind == SwfCharacter_TILED)))) && (((AS3_NN(SwfCharacter *, b)->kind == SwfCharacter_PICTURE) || (AS3_NN(SwfCharacter *, b)->kind == SwfCharacter_TILED)))) && (_t1 = SwfClip_madeAs(a), (_t1 == SwfClip_madeAs(b))));
+	return false;
+}
+
+int32_t SwfClip_madeAs(SwfCharacter *c)
+{
+	return (((AS3_NN(SwfCharacter *, c)->kind == SwfCharacter_PICTURE) && (((AS3_NN(SwfCharacter *, c)->form == SwfCharacter_FORM_TEXT) || (AS3_NN(SwfCharacter *, c)->form == SwfCharacter_FORM_MORPH)))) ? AS3_NN(SwfCharacter *, c)->form : 0);
+	return 0;
 }
 
 /* a placement masks the ones above it up to its clip depth */
@@ -529,6 +644,9 @@ void SwfClip_insert(SwfClip *self, SwfLive *live)
 	int32_t below = 0;
 	int32_t index_ = 0;
 	AS3_SELF(self);
+	/* an object adopted by its parent while its constructor ran (DisplayObject.adoptingParent) is put in */
+	/* its place here, with the events of addChildAt */
+	DisplayObjectContainer_detachTimeline((DisplayObjectContainer *)self->_target, AS3_NN(SwfLive *, live)->object);
 	depth = AS3_NN(SwfPlace *, AS3_NN(SwfLive *, live)->place)->depth;
 	n = (int32_t)(List_length(AS3_NN(As3List *, self->_shown)));
 	lower = NULL;
@@ -559,7 +677,7 @@ void SwfClip_insert(SwfClip *self, SwfLive *live)
 	below = (-1);
 	for (i = 0; i < n; i++) {
 		other = AS3_ITEM_TO(SwfLive *, List_get(self->_shown, i), List_getObj(self->_shown, i), &SwfLive_class);
-		if ((void *)DisplayObject_get_parent(AS3_NN(SwfLive *, other)->object) != (void *)self->_target) {
+		if ((void *)AS3_NN(DisplayObject *, AS3_NN(SwfLive *, other)->object)->_parent != (void *)self->_target) {
 			continue;
 		}
 		index_ = DisplayObjectContainer_getChildIndex((DisplayObjectContainer *)self->_target, AS3_NN(SwfLive *, other)->object);
@@ -579,7 +697,8 @@ void SwfClip_remove(SwfClip *self, SwfLive *live)
 {
 	const char *field = NULL;
 	AS3_SELF(self);
-	if ((void *)DisplayObject_get_parent(AS3_NN(SwfLive *, live)->object) == (void *)self->_target) {
+	if ((void *)AS3_NN(DisplayObject *, AS3_NN(SwfLive *, live)->object)->_parent == (void *)self->_target) {
+		(MovieClip_inited ? (void)0 : MovieClip_static_init()), MovieClip_timelineLetsGo(AS3_NN(SwfLive *, live)->object);
 		DisplayObjectContainer_removeChild((DisplayObjectContainer *)self->_target, AS3_NN(SwfLive *, live)->object);
 	}
 	field = AS3_NN(SwfPlace *, AS3_NN(SwfLive *, live)->place)->field;
@@ -599,6 +718,7 @@ void SwfClip_fields(SwfClip *self)
 	self->_seenSx = 0;
 	self->_seenSy = 0;
 	self->_baking = false;
+	self->_looked = false;
 }
 
 bool SwfClip_inited;

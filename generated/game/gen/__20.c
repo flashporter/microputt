@@ -11,6 +11,7 @@ const As3Class __20_class = {
 	"__20", &Font_class, (void *(*)(void))__20_new,
 	.gcRefs = __20_gcRefs,
 	.gcRefCount = 4,
+	.qualified = "__2p::__20",
 };
 
 __20 *__20_new(void)

@@ -27,6 +27,7 @@ const As3Class __1S_class = {
 	"__1S", NULL, (void *(*)(void))__1S_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "__3b::__1S",
 };
 
 __1S *__1S_new(void)

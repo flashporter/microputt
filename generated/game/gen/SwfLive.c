@@ -10,6 +10,7 @@ const As3Class SwfLive_class = {
 	"SwfLive", NULL, (void *(*)(void))SwfLive_new,
 	.gcRefs = SwfLive_gcRefs,
 	.gcRefCount = 3,
+	.qualified = "flash.display::SwfLive",
 };
 
 SwfLive *SwfLive_new(void)

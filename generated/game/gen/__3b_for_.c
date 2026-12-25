@@ -23,6 +23,7 @@ const As3Class __3b_for__class = {
 	"for", NULL, (void *(*)(void))__3b_for__new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "__3b::for",
 };
 
 __3b_for_ *__3b_for__new(void)
@@ -76,9 +77,14 @@ void __3b_for__do(MovieClip *param1, Any param2)
 	Any _loc3_ = ANY_NULL;
 	uint32_t _i1;
 	As3List *_l1;
+	Any _o1;
+	uint32_t _d1;
 	_loc4_ = any_obj(NULL);
 	_loc3_ = any_obj(Dict_new());
-	for (_l1 = any_keys(param2), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+	for (_o1 = param2, _d1 = as3_dictDeletes, _l1 = any_keys(_o1), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+		if (any_key_gone(_o1, _l1, _i1, _d1)) {
+			continue;
+		}
 		_loc4_ = List_get(_l1, _i1);
 		dyn_index_set_in(&__3b_for__class, _loc3_, _loc4_, dyn_index_in(&__3b_for__class, param2, _loc4_));
 	}

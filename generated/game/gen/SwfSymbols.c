@@ -9,6 +9,7 @@ const As3Class SwfSymbols_class = {
 	"SwfSymbols", NULL, (void *(*)(void))SwfSymbols_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "flash.display::SwfSymbols",
 };
 
 SwfSymbols *SwfSymbols_new(void)
@@ -44,6 +45,17 @@ int32_t SwfSymbols_idOf(Any o)
 }
 
 int32_t SwfSymbols_find(Any o)
+{
+	int32_t id = 0;
+	id = (-1);
+	if (id < 0) {
+		id = SwfSymbols_find0(o);
+	}
+	return id;
+	return 0;
+}
+
+int32_t SwfSymbols_find0(Any o)
 {
 	if (as3_is(any_to_inst(o), &__5K_class)) {
 		return 47;
@@ -141,6 +153,49 @@ DisplayObject *SwfSymbols_create(int32_t id)
 	return NULL;
 }
 
+/* the class a symbol is linked to: SwfTimeline.create asks for it to give the object its parent before */
+/* its constructor body runs (DisplayObject.adoptingParent; T_SwfTimeline's SwfParentCase) */
+const void *SwfSymbols_classOf(int32_t id)
+{
+	switch (id) {
+	case 47:
+		return &__5K_class;
+	case 50:
+		return &__3d_class;
+	case 53:
+		return &__3c_class;
+	case 56:
+		return &__4L_class;
+	case 89:
+		return &__0t_class;
+	case 138:
+		return &__2N_class;
+	case 149:
+		return &__3E_class;
+	case 161:
+		return &__5d_class;
+	case 167:
+		return &__D_class;
+	case 170:
+		return &link__class;
+	case 174:
+		return &__2p_if__class;
+	case 175:
+		return &__1k_class;
+	case 262:
+		return &__35_class;
+	case 270:
+		return &__3i_class;
+	case 279:
+		return &__4E_class;
+	case 291:
+		return &__10_class;
+		;
+	}
+	return NULL;
+	return NULL;
+}
+
 As3List *SwfSymbols_linked(void)
 {
 	return LIST(any_class(&Font04_class), any_class(&Font01_class), any_class(&windup2_class), any_class(&windup1_class), any_class(&twang5_class), any_class(&tube1_class), any_class(&thud2_class), any_class(&thud1_class), any_class(&tear1_class), any_class(&smallbell2_class), any_class(&roll1_class), any_class(&putt1_class), any_class(&pop2_class), any_class(&pop1_class), any_class(&poing1_class), any_class(&pick5_class), any_class(&pick4_class), any_class(&pick3_class), any_class(&pick2_class), any_class(&pick1_class), any_class(&pencil1_class), any_class(&paper3_class), any_class(&paper1_class), any_class(&knock5_class), any_class(&knock4_class), any_class(&knock3_class), any_class(&knock2_class), any_class(&knock1_class), any_class(&hole2_class), any_class(&hole1_class), any_class(&guitar5_class), any_class(&duck1_class), any_class(&bird9_class), any_class(&bird8_class), any_class(&bird7_class), any_class(&bird2_class), any_class(&biff1_class), any_class(&Font03_class), any_class(&__20_class));
@@ -153,6 +208,7 @@ static void SwfSymbols_static_block(void)
 {
 	SwfTimeline_symbolId = any_fn(NULL, (void *)SwfSymbols_idOf);
 	SwfTimeline_symbolCreate = any_fn(NULL, (void *)SwfSymbols_create);
+	SwfTimeline_symbolClass = any_fn(NULL, (void *)SwfSymbols_classOf);
 	Sprite_swfAttach = any_fn(NULL, (void *)SwfTimeline_attach);
 }
 

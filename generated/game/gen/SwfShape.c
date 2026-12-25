@@ -4,25 +4,34 @@
 static const GameVT SwfShape_gvt = {
 	.DisplayObject_contentRect = (void *)SwfShape_contentRect,
 	.DisplayObject_contentBox = (void *)SwfShape_contentBox,
+	.DisplayObject_solidRect = (void *)SwfShape_solidRect,
 	.DisplayObject_renderContent = (void *)SwfShape_renderContent,
 	.DisplayObject_sigOf = (void *)SwfShape_sigOf,
+	.DisplayObject_dropPictures = (void *)DisplayObject_dropPictures,
 	.EventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.EventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
+	.DisplayObject_renderLayered = (void *)DisplayObject_renderLayered,
 	.EventDispatcher_eventParent = (void *)DisplayObject_eventParent,
 	.DisplayObject_addBounds = (void *)DisplayObject_addBounds,
+	.DisplayObject_addPoints = (void *)DisplayObject_addPoints,
 	.DisplayObject_get_width = (void *)DisplayObject_get_width,
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
 	.DisplayObject_contentHitTest = (void *)Shape_contentHitTest,
 	.DisplayObject_hitTestLocal = (void *)SwfShape_hitTestLocal,
-	.DisplayObject_hitTestPoint = (void *)SwfShape_hitTestPoint,
+	.DisplayObject_hitTestPoint = (void *)DisplayObject_hitTestPoint,
+	.DisplayObject_underChildren = (void *)DisplayObject_underChildren,
 	.DisplayObject_mouseHitTest = (void *)SwfShape_mouseHitTest,
+	.DisplayObject_staticText = (void *)DisplayObject_staticText,
 	.DisplayObject_renderTree = (void *)DisplayObject_renderTree,
 	.DisplayObject_contentCacheKey = (void *)SwfShape_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)SwfShape_pixelContent,
 	.DisplayObject_contentRecordable = (void *)SwfShape_contentRecordable,
+	.DisplayObject_contentDrawn = (void *)Shape_contentDrawn,
+	.DisplayObject_contentPolygons = (void *)Shape_contentPolygons,
 	.DisplayObject_drawContent = (void *)DisplayObject_drawContent,
+	.DisplayObject_filterReach = (void *)DisplayObject_filterReach,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
@@ -40,15 +49,19 @@ static const As3GcRef SwfShape_gcRefs[] = {
 	{(uint16_t)offsetof(SwfShape, _parent), 0},
 	{(uint16_t)offsetof(SwfShape, loadedBy), 0},
 	{(uint16_t)offsetof(SwfShape, blendMode), 0},
-	{(uint16_t)offsetof(SwfShape, filters), 0},
+	{(uint16_t)offsetof(SwfShape, ownFilters), 0},
 	{(uint16_t)offsetof(SwfShape, scrollRect), 0},
 	{(uint16_t)offsetof(SwfShape, opaqueBackground), 1},
 	{(uint16_t)offsetof(SwfShape, accessibilityProperties), 1},
 	{(uint16_t)offsetof(SwfShape, scale9Grid), 0},
 	{(uint16_t)offsetof(SwfShape, _clipBd), 0},
 	{(uint16_t)offsetof(SwfShape, _filterBd), 0},
+	{(uint16_t)offsetof(SwfShape, _filterSrcBd), 0},
+	{(uint16_t)offsetof(SwfShape, _filterLocBd), 0},
 	{(uint16_t)offsetof(SwfShape, _cacheBd), 0},
 	{(uint16_t)offsetof(SwfShape, _ct), 0},
+	{(uint16_t)offsetof(SwfShape, _hitBox), 0},
+	{(uint16_t)offsetof(SwfShape, holder), 0},
 	{(uint16_t)offsetof(SwfShape, _graphics), 0},
 	{(uint16_t)offsetof(SwfShape, _c), 0},
 };
@@ -56,7 +69,8 @@ const As3Class SwfShape_class = {
 	"SwfShape", &Shape_class, NULL,
 	.gvt = &SwfShape_gvt,
 	.gcRefs = SwfShape_gcRefs,
-	.gcRefCount = 19,
+	.gcRefCount = 23,
+	.qualified = "flash.display::SwfShape",
 };
 
 SwfShape *SwfShape_new(SwfCharacter *c)
@@ -76,7 +90,15 @@ SwfShape *SwfShape_new(SwfCharacter *c)
 void SwfShape_ctor(SwfShape *self, SwfCharacter *c)
 {
 	SUPER(Shape_ctor((Shape *)self));
-	AS3_STORE_FIELD(SwfCharacter *, self, self->_c, c);
+	(SwfCharacter *)as3_shown_ptr(AS3_SHOWN_IN(self), AS3_STORE_FIELD(SwfCharacter *, self, self->_c, c));
+}
+
+/* SwfClip.again: this object, which waits for its depth, shows another picture from now on */
+void SwfShape_become(SwfShape *self, SwfCharacter *c)
+{
+	AS3_SELF(self);
+	(SwfCharacter *)as3_shown_ptr(AS3_SHOWN_IN(self), AS3_STORE_FIELD(SwfCharacter *, self, self->_c, c));
+	V_DisplayObject_dropPictures(self);
 }
 
 /* a picture that does not change (DisplayObject.sigOf) */
@@ -92,7 +114,8 @@ As3List *SwfShape_contentRect(SwfShape *self)
 	BitmapData *bd = NULL;
 	AS3_SELF(self);
 	bd = ((AS3_NN(SwfCharacter *, self->_c)->kind == SwfCharacter_TILED) ? NULL : SwfCharacter_picture((SwfCharacter *)self->_c));
-	return LIST(any_num(AS3_NN(SwfCharacter *, self->_c)->x), any_num(AS3_NN(SwfCharacter *, self->_c)->y), any_num((AS3_NN(SwfCharacter *, self->_c)->x + ((Number)(((bd == NULL) ? AS3_NN(SwfCharacter *, self->_c)->width : bd->width)) / (AS3_NN(SwfCharacter *, self->_c)->scale)))), any_num((AS3_NN(SwfCharacter *, self->_c)->y + ((Number)(((bd == NULL) ? AS3_NN(SwfCharacter *, self->_c)->height : bd->height)) / (AS3_NN(SwfCharacter *, self->_c)->scale)))));
+	GraphicsRaster_measured(bd);
+	return LIST_NUMS(AS3_NN(SwfCharacter *, self->_c)->x, AS3_NN(SwfCharacter *, self->_c)->y, (AS3_NN(SwfCharacter *, self->_c)->x + ((Number)(((bd == NULL) ? AS3_NN(SwfCharacter *, self->_c)->width : bd->width)) / (AS3_NN(SwfCharacter *, self->_c)->scale))), (AS3_NN(SwfCharacter *, self->_c)->y + ((Number)(((bd == NULL) ? AS3_NN(SwfCharacter *, self->_c)->height : bd->height)) / (AS3_NN(SwfCharacter *, self->_c)->scale))));
 	return NULL;
 }
 
@@ -101,12 +124,20 @@ bool SwfShape_contentBox(SwfShape *self)
 	BitmapData *bd = NULL;
 	AS3_SELF(self);
 	bd = ((AS3_NN(SwfCharacter *, self->_c)->kind == SwfCharacter_TILED) ? NULL : SwfCharacter_picture((SwfCharacter *)self->_c));
+	GraphicsRaster_measured(bd);
 	DisplayObject_boxL = AS3_NN(SwfCharacter *, self->_c)->x;
 	DisplayObject_boxT = AS3_NN(SwfCharacter *, self->_c)->y;
 	DisplayObject_boxR = (AS3_NN(SwfCharacter *, self->_c)->x + ((Number)(((bd == NULL) ? AS3_NN(SwfCharacter *, self->_c)->width : bd->width)) / (AS3_NN(SwfCharacter *, self->_c)->scale)));
 	DisplayObject_boxB = (AS3_NN(SwfCharacter *, self->_c)->y + ((Number)(((bd == NULL) ? AS3_NN(SwfCharacter *, self->_c)->height : bd->height)) / (AS3_NN(SwfCharacter *, self->_c)->scale)));
 	return true;
 	return false;
+}
+
+As3List *SwfShape_solidRect(SwfShape *self)
+{
+	AS3_SELF(self);
+	return ((((AS3_NN(SwfCharacter *, self->_c)->form == SwfCharacter_FORM_SHAPE) || (AS3_NN(SwfCharacter *, self->_c)->form == SwfCharacter_FORM_AREA)) || (AS3_NN(SwfCharacter *, self->_c)->form == SwfCharacter_FORM_HIT)) ? SwfCharacter_solidRect((SwfCharacter *)self->_c) : NULL);
+	return NULL;
 }
 
 void SwfShape_renderContent(SwfShape *self, BitmapData *target, Matrix *m, ColorTransform *ct)
@@ -181,6 +212,9 @@ void SwfShape_renderContent(SwfShape *self, BitmapData *target, Matrix *m, Color
 	const ColorTransform *_t23;
 	const char *_t24;
 	AS3_SELF(self);
+	if ((AS3_NN(SwfCharacter *, self->_c)->form == SwfCharacter_FORM_HIT) && !DisplayObject_asMask) {
+		return;
+	}
 	s = ((Number)1 / (AS3_NN(SwfCharacter *, self->_c)->scale));
 	mx = (*((DisplayObject_inited ? (void)0 : DisplayObject_static_init()), &DisplayObject__scratchMx));
 	mx->a = (m->a * s);
@@ -304,6 +338,9 @@ int32_t SwfShape_contentCacheKey(SwfShape *self)
 
 bool SwfShape_hitTestLocal(SwfShape *self, Number lx, Number ly)
 {
+	int32_t ax = 0;
+	int32_t ay = 0;
+	int32_t bit = 0;
 	int32_t px = 0;
 	int32_t py = 0;
 	int32_t tileIndex = 0;
@@ -313,6 +350,15 @@ bool SwfShape_hitTestLocal(SwfShape *self, Number lx, Number ly)
 	int32_t extent = 0;
 	BitmapData *bd = NULL;
 	AS3_SELF(self);
+	if (AS3_NN(SwfCharacter *, self->_c)->areaWidth > 0) {
+		ax = AS3_INT(as3_floor((((lx - AS3_NN(SwfCharacter *, self->_c)->x)) * AS3_NN(SwfCharacter *, self->_c)->areaScale)));
+		ay = AS3_INT(as3_floor((((ly - AS3_NN(SwfCharacter *, self->_c)->y)) * AS3_NN(SwfCharacter *, self->_c)->areaScale)));
+		if ((((ax < 0) || (ay < 0)) || (ax >= AS3_NN(SwfCharacter *, self->_c)->areaWidth)) || (ay >= AS3_NN(SwfCharacter *, self->_c)->areaHeight)) {
+			return false;
+		}
+		bit = AS3_INT((((Number)ay * (AS3_NN(SwfCharacter *, self->_c)->areaWidth)) + ax));
+		return ((AS3_NN(SwfCharacter *, self->_c)->areaBits == NULL) || (((As3Bytes_get(AS3_NN(SwfCharacter *, self->_c)->areaBits, AS3_SAR(bit, 3)) & (((int32_t)((uint32_t)1 << (((bit & 7)) & 31)))))) != 0));
+	}
 	px = AS3_INT(as3_floor((((lx - AS3_NN(SwfCharacter *, self->_c)->x)) * AS3_NN(SwfCharacter *, self->_c)->scale)));
 	py = AS3_INT(as3_floor((((ly - AS3_NN(SwfCharacter *, self->_c)->y)) * AS3_NN(SwfCharacter *, self->_c)->scale)));
 	if (AS3_NN(SwfCharacter *, self->_c)->kind == SwfCharacter_TILED) {
@@ -353,14 +399,7 @@ bool SwfShape_painted(SwfShape *self, Number x, Number y)
 	return false;
 }
 
-bool SwfShape_hitTestPoint(SwfShape *self, Number x, Number y, bool shapeFlag)
-{
-	AS3_SELF(self);
-	return (shapeFlag ? SwfShape_painted((SwfShape *)self, x, y) : SUPER(DisplayObject_hitTestPoint((DisplayObject *)self, x, y, false)));
-	return false;
-}
-
-/* the pointer is on a shape where it is painted (Flash picks by the shape, not by its box) */
+/* the pointer is on a shape where it is filled (Flash picks by the shape, not by its box or its colours) */
 bool SwfShape_mouseHitTest(SwfShape *self, Number x, Number y)
 {
 	AS3_SELF(self);

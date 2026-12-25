@@ -10,6 +10,7 @@ const As3Class __5P_class = {
 	"__5P", NULL, (void *(*)(void))__5P_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "__p::__5P",
 };
 
 __5P *__5P_new(void)
@@ -75,6 +76,6 @@ void __5P_static_init(void)
 	if (__5P_inited)
 		return;
 	__5P_inited = true;
-	__5P_var = LIST(any_obj(LIST(any_num(412807320), any_num((-582629387)), any_num((-1499614398)), any_num(1011617456))));
-	__5P_use = LIST(any_obj(LIST(any_num(1307089001), any_num(1203078276), any_num((-1757787066)), any_num(304587740), any_num((-1973315657)), any_num(958243), any_num(1893306615), any_num(82297952))));
+	__5P_var = LIST(any_obj(LIST_NUMS(412807320, (-582629387), (-1499614398), 1011617456)));
+	__5P_use = LIST(any_obj(LIST_NUMS(1307089001, 1203078276, (-1757787066), 304587740, (-1973315657), 958243, 1893306615, 82297952)));
 }

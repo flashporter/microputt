@@ -34,6 +34,7 @@ const As3Class __0Z_class = {
 	"__0Z", NULL, (void *(*)(void))__0Z_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "__3b::__0Z",
 };
 
 __0Z *__0Z_new(void)

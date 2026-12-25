@@ -8,6 +8,7 @@ const As3Class __4S_class = {
 	"__4S", NULL, NULL,
 	.gcRefs = __4S_gcRefs,
 	.gcRefCount = 1,
+	.qualified = "__3b::__4S",
 };
 
 __4S *__4S_new(Number param1, uint32_t param2)

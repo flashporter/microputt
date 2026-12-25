@@ -5,6 +5,7 @@ const As3Class __2i_class = {
 	"__2i", NULL, (void *(*)(void))__2i_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "class::__2i",
 };
 
 __2i *__2i_new(void)

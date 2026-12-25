@@ -186,6 +186,7 @@ const As3Class __b_class = {
 	"__b", NULL, (void *(*)(void))__b_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "__3b::__b",
 };
 
 __b *__b_new(void)
@@ -205,7 +206,7 @@ void __b_ctor(__b *self)
 
 bool __b___4y(void)
 {
-	return !as3_streq(Security_sandboxType, "localWithFile");
+	return !as3_streq(Security_get_sandboxType(), "localWithFile");
 	return false;
 }
 
@@ -344,15 +345,15 @@ MovieClip *__b___5l(const char *param1, Any param2)
 	_loc4_ = 0;
 	_loc14_ = NULL;
 	_loc3_ = List_ofNums(_table2, 416);
-	_loc5_ = LIST(any_num(104), any_num(0), any_num(31), any_num(64), any_num(0), any_num(7), any_num(208), any_num(0), any_num(0), any_num(12), any_num(1), any_num(0), any_num(67), any_num(2), any_num(255), any_num(255), any_num(255), any_num(63), any_num(3));
-	_loc6_ = LIST(any_num(0), any_num(64), any_num(0), any_num(0), any_num(0));
+	_loc5_ = LIST_NUMS(104, 0, 31, 64, 0, 7, 208, 0, 0, 12, 1, 0, 67, 2, 255, 255, 255, 63, 3);
+	_loc6_ = LIST_NUMS(0, 64, 0, 0, 0);
 	_loc7_ = MovieClip_new();
 	_loc8_ = LocalConnection_new();
-	_loc9_ = AS3_CAT("_click_", as3_num_str(as3_floor((Math_random() * 999999))), "_", as3_num_str(as3_floor(Date_get_time(Date_new(any_obj(NULL), NAN, 1, 0, 0, 0, 0)))));
+	_loc9_ = AS3_CAT("_click_", as3_num_str(as3_floor((Math_random() * 999999))), "_", as3_num_str(as3_floor(Date_get_time(Date_new(ANY_UNDEF, ANY_UNDEF, 1, 0, 0, 0, 0)))));
 	_loc8_ = LocalConnection_new();
 	dyn_set_site(&_dx8, &__b_class, any_obj(_loc7_), "lc", any_obj(_loc8_));
 	dyn_set_site(&_dx9, &__b_class, any_obj(_loc7_), "click", param2);
-	AS3_STORE_WB_ANY(AS3_NN(LocalConnection *, _loc8_)->client, any_obj(_loc7_));
+	LocalConnection_set_client(_loc8_, any_obj(_loc7_));
 	LocalConnection_connect((LocalConnection *)_loc8_, _loc9_);
 	_loc10_ = As3Bytes_new();
 	_loc11_ = As3Bytes_new();
@@ -366,26 +367,26 @@ MovieClip *__b___5l(const char *param1, Any param2)
 	As3Bytes_writeUTFBytes(_loc10_, "FWS");
 	As3Bytes_writeByte(_loc10_, 8);
 	As3Bytes_writeUnsignedInt(_loc10_, _loc13_);
-	for (_l1 = _loc5_, _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+	for (_l1 = list_values(_loc5_), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
 		if (!list_has_item(_l1, _i1))
 			continue;
-		_loc4_ = AS3_INT(any_to_num(List_get(_l1, _i1)));
+		_loc4_ = AS3_INT(List_getNum(_l1, _i1));
 		As3Bytes_writeByte(_loc10_, _loc4_);
 	}
 	As3Bytes_writeUnsignedInt(_loc10_, _loc12_);
 	As3Bytes_writeByte(_loc10_, 136);
 	As3Bytes_writeShort(_loc10_, (int32_t)(AS3_NN(As3Bytes *, _loc11_)->length));
 	As3Bytes_writeBytes(_loc10_, _loc11_, 0, 0);
-	for (_l2 = _loc3_, _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
+	for (_l2 = list_values(_loc3_), _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
 		if (!list_has_item(_l2, _i2))
 			continue;
-		_loc4_ = AS3_INT(any_to_num(List_get(_l2, _i2)));
+		_loc4_ = AS3_INT(List_getNum(_l2, _i2));
 		As3Bytes_writeByte(_loc10_, _loc4_);
 	}
-	for (_l3 = _loc6_, _i3 = 0; _l3 != NULL && _i3 < _l3->length; _i3++) {
+	for (_l3 = list_values(_loc6_), _i3 = 0; _l3 != NULL && _i3 < _l3->length; _i3++) {
 		if (!list_has_item(_l3, _i3))
 			continue;
-		_loc4_ = AS3_INT(any_to_num(List_get(_l3, _i3)));
+		_loc4_ = AS3_INT(List_getNum(_l3, _i3));
 		As3Bytes_writeByte(_loc10_, _loc4_);
 	}
 	_loc14_ = Loader_new();
@@ -399,7 +400,7 @@ void __b___4H(void)
 {
 	dyn_callv_site(&_dx10, &__b_class, __b___f, "addEventListener", 5, (Any[]){any_str(Event_ENTER_FRAME), any_fn(NULL, (void *)__b___2r), any_bool(false), any_num(0), any_bool(true)});
 	if (__b___52 != NULL) {
-		AS3_NN(MovieClip *, __b___52)->visible = true;
+		as3_shown_bool(&AS3_NN(MovieClip *, __b___52)->visible, offsetof(MovieClip, visible), true);
 	}
 }
 
@@ -418,6 +419,8 @@ void __b___2l(const char *param1, const char *param2, DisplayObjectContainer *pa
 	const char *_t2;
 	uint32_t _i3;
 	As3List *_l3;
+	Any _o3;
+	uint32_t _d3;
 	__b___2l_env *_env = as3_alloc_obj(sizeof *_env);
 	_env->up = NULL;
 	_env->avm1Click = NULL;
@@ -446,7 +449,10 @@ void __b___2l(const char *param1, const char *param2, DisplayObjectContainer *pa
 	dyn_index_set_in(&__b_class, vars, any_str("scres"), any_str(AS3_CAT(as3_num_str(Capabilities_screenResolutionX), "x", as3_num_str(Capabilities_screenResolutionY))));
 	s = "?";
 	i = 0;
-	for (_l3 = any_keys(vars), _i3 = 0; _l3 != NULL && _i3 < _l3->length; _i3++) {
+	for (_o3 = vars, _d3 = as3_dictDeletes, _l3 = any_keys(_o3), _i3 = 0; _l3 != NULL && _i3 < _l3->length; _i3++) {
+		if (any_key_gone(_o3, _l3, _i3, _d3)) {
+			continue;
+		}
 		x = any_coerce_str(List_get(_l3, _i3));
 		if (i != 0) {
 			s = AS3_CAT(s, "&");
@@ -528,13 +534,13 @@ const char *__b___4m(const char *param1)
 {
 	const char *_loc2_ = NULL;
 	_loc2_ = NULL;
-	if (!as3_streq(Security_sandboxType, "application")) {
+	if (!as3_streq(Security_get_sandboxType(), "application")) {
 		Security_allowDomain(LIST(any_str("*")));
 		Security_allowInsecureDomain(LIST(any_str("*")));
 	}
 	if (as3_str_indexOf(AS3_NN(const char *, param1), "http://", 0) != (-1)) {
 		_loc2_ = any_coerce_str(dyn_index_in(&__b_class, dyn_callv_site(&_dx20, &__b_class, List_get(as3_str_split(AS3_NN(const char *, param1), "/", 0x7fffffff), 2), "split", 1, (Any[]){any_str(":")}), any_num(0)));
-		if (!as3_streq(Security_sandboxType, "application")) {
+		if (!as3_streq(Security_get_sandboxType(), "application")) {
 			Security_allowDomain(LIST(any_str(_loc2_)));
 			Security_allowInsecureDomain(LIST(any_str(_loc2_)));
 		}
@@ -868,7 +874,7 @@ MovieClip *__b_case_(const char *param1, Any param2)
 	if (dyn_bool_site(&_dx72, &__b_class, __b___26(param2), "servicesURL")) {
 		_loc3_ = any_coerce_str(dyn_get_site(&_dx73, &__b_class, __b___26(param2), "servicesURL"));
 	}
-	__b___45 = AS3_CAT(__b___45, AS3_CAT(as3_num_str(as3_floor(Date_get_time(Date_new(any_obj(NULL), NAN, 1, 0, 0, 0, 0)))), "_", as3_num_str(as3_floor((Math_random() * 99999)))));
+	__b___45 = AS3_CAT(__b___45, AS3_CAT(as3_num_str(as3_floor(Date_get_time(Date_new(ANY_UNDEF, ANY_UNDEF, 1, 0, 0, 0, 0)))), "_", as3_num_str(as3_floor((Math_random() * 99999)))));
 	__b___4m(_loc3_);
 	__b___52 = MovieClip_new();
 	__b___V(any_obj(__b___52));
@@ -989,10 +995,10 @@ static void __b_fn1(__b___2l_env *_penv, const char *param1)
 	AS3_STORE_WB(DisplayObject *, _penv->avm1Click, (DisplayObject *)__b___5l(param1, _penv->onClick));
 	_loc2_ = DisplayObject_getBounds((DisplayObject *)_penv->btn, (DisplayObject *)_penv->btn);
 	DisplayObjectContainer_addChild((DisplayObjectContainer *)_penv->btn, _penv->avm1Click);
-	AS3_NN(DisplayObject *, _penv->avm1Click)->x = _loc2_->x;
-	AS3_NN(DisplayObject *, _penv->avm1Click)->y = _loc2_->y;
-	AS3_NN(DisplayObject *, _penv->avm1Click)->scaleX = (0.01 * _loc2_->width);
-	AS3_NN(DisplayObject *, _penv->avm1Click)->scaleY = (0.01 * _loc2_->height);
+	as3_shown_num(&AS3_NN(DisplayObject *, _penv->avm1Click)->x, offsetof(DisplayObject, x), _loc2_->x);
+	as3_shown_num(&AS3_NN(DisplayObject *, _penv->avm1Click)->y, offsetof(DisplayObject, y), _loc2_->y);
+	as3_shown_num(&AS3_NN(DisplayObject *, _penv->avm1Click)->scaleX, offsetof(DisplayObject, scaleX), (0.01 * _loc2_->width));
+	as3_shown_num(&AS3_NN(DisplayObject *, _penv->avm1Click)->scaleY, offsetof(DisplayObject, scaleY), (0.01 * _loc2_->height));
 }
 
 static Any __b_fn1_thunk(void *_penv, int argc, const Any *argv)
@@ -1005,6 +1011,7 @@ static Any __b_fn1_thunk(void *_penv, int argc, const Any *argv)
 static void __b_fn2(__b___2l_env *_penv, Any param1)
 {
 	(void)_penv;
+	void *_callee = as3_callee;
 	int32_t _argc = as3_argc;
 	const Any *_argv = as3_argv;
 	as3_argc = -1, as3_argv = NULL;
@@ -1013,6 +1020,7 @@ static void __b_fn2(__b___2l_env *_penv, Any param1)
 	for (int32_t _a = 1; _argv != NULL && _a < _argc; _a++) {
 		List_push(arguments, _argv[_a]);
 	}
+	AS3_STORE_WB(void *, arguments->callee, _callee);
 	__b_netup = false;
 	dyn_callv_site(&_dx12, &__b_class, dyn_get_site(&_dx11, &__b_class, param1, "target"), "removeEventListener", 2, (Any[]){dyn_get_site(&_dx13, &__b_class, param1, "type"), dyn_get_site(&_dx14, &__b_class, any_obj(arguments), "callee")});
 	any_callv(_penv->setURL, 1, (Any[]){any_str(_penv->burl)});
@@ -1029,6 +1037,7 @@ static Any __b_fn2_thunk(void *_penv, int argc, const Any *argv)
 static void __b_fn3(__b___2l_env *_penv, Any param1)
 {
 	(void)_penv;
+	void *_callee = as3_callee;
 	int32_t _argc = as3_argc;
 	const Any *_argv = as3_argv;
 	as3_argc = -1, as3_argv = NULL;
@@ -1037,6 +1046,7 @@ static void __b_fn3(__b___2l_env *_penv, Any param1)
 	for (int32_t _a = 1; _argv != NULL && _a < _argc; _a++) {
 		List_push(arguments, _argv[_a]);
 	}
+	AS3_STORE_WB(void *, arguments->callee, _callee);
 	dyn_callv_site(&_dx16, &__b_class, dyn_get_site(&_dx15, &__b_class, param1, "target"), "removeEventListener", 2, (Any[]){dyn_get_site(&_dx17, &__b_class, param1, "type"), dyn_get_site(&_dx18, &__b_class, any_obj(arguments), "callee")});
 }
 

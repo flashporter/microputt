@@ -11,6 +11,7 @@ const As3Class __1c_class = {
 	"__1c", NULL, (void *(*)(void))__1c_new,
 	.gcRefs = __1c_gcRefs,
 	.gcRefCount = 1,
+	.qualified = "__3b::__1c",
 };
 
 __1c *__1c_new(void)
@@ -33,12 +34,17 @@ void __1c_in_(__1c *self, const char *param1, Any param2)
 	Any _loc3_ = ANY_NULL;
 	uint32_t _i1;
 	As3List *_l1;
+	Any _o1;
+	uint32_t _d1;
 	AS3_SELF(self);
 	_loc3_ = any_obj(NULL);
 	if (any_eq(dyn_index_in(&__1c_class, self->__31, any_str(param1)), ANY_UNDEF)) {
 		return;
 	}
-	for (_l1 = any_keys(dyn_index_in(&__1c_class, self->__31, any_str(param1))), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+	for (_o1 = dyn_index_in(&__1c_class, self->__31, any_str(param1)), _d1 = as3_dictDeletes, _l1 = any_keys(_o1), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+		if (any_key_gone(_o1, _l1, _i1, _d1)) {
+			continue;
+		}
 		_loc3_ = List_get(_l1, _i1);
 		dyn_call_index_in(&__1c_class, dyn_index_in(&__1c_class, self->__31, any_str(param1)), _loc3_, 1, (Any[]){param2});
 	}
@@ -49,13 +55,18 @@ void __1c_removeEventListener(__1c *self, const char *param1, Any param2)
 	Any _loc3_ = ANY_NULL;
 	uint32_t _i1;
 	As3List *_l1;
+	Any _o1;
+	uint32_t _d1;
 	AS3_SELF(self);
 	_loc3_ = any_obj(NULL);
 	if (any_eq(dyn_index_in(&__1c_class, self->__31, any_str(param1)), ANY_UNDEF)) {
 		dyn_index_set_in(&__1c_class, self->__31, any_str(param1), any_obj(List_new()));
 		return;
 	}
-	for (_l1 = any_keys(dyn_index_in(&__1c_class, self->__31, any_str(param1))), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+	for (_o1 = dyn_index_in(&__1c_class, self->__31, any_str(param1)), _d1 = as3_dictDeletes, _l1 = any_keys(_o1), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+		if (any_key_gone(_o1, _l1, _i1, _d1)) {
+			continue;
+		}
 		_loc3_ = List_get(_l1, _i1);
 		if (any_eq(dyn_index_in(&__1c_class, dyn_index_in(&__1c_class, self->__31, any_str(param1)), _loc3_), param2)) {
 			dyn_callv_site(&_dx1, &__1c_class, dyn_index_in(&__1c_class, self->__31, any_str(param1)), "splice", 2, (Any[]){any_num(any_to_num(_loc3_)), any_num(1)});

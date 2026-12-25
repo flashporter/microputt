@@ -9,6 +9,7 @@ const As3Class URLRequestHeader_class = {
 	"URLRequestHeader", NULL, NULL,
 	.gcRefs = URLRequestHeader_gcRefs,
 	.gcRefCount = 2,
+	.qualified = "flash.net::URLRequestHeader",
 };
 
 URLRequestHeader *URLRequestHeader_new(const char *name, const char *value)

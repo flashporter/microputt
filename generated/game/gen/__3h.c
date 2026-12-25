@@ -67,6 +67,7 @@ const As3Class __3h_class = {
 	"__3h", NULL, (void *(*)(void))__3h_new,
 	.gcRefs = as3_gc_no_refs,
 	.gcRefCount = 0,
+	.qualified = "__3b::__3h",
 };
 
 __3h *__3h_new(void)
@@ -187,8 +188,12 @@ Any __3h___4B(Any param1)
 	Any _loc2_ = ANY_NULL;
 	uint32_t _i1;
 	As3List *_l1;
+	Any _o1;
+	uint32_t _d1;
 	uint32_t _i2;
 	As3List *_l2;
+	Any _o2;
+	uint32_t _d2;
 	_loc3_ = NAN;
 	_loc4_ = NAN;
 	_loc5_ = any_obj(NULL);
@@ -196,7 +201,10 @@ Any __3h___4B(Any param1)
 	_loc7_ = NULL;
 	_loc8_ = NULL;
 	_loc2_ = any_obj(Dict_new());
-	for (_l1 = any_keys(param1), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+	for (_o1 = param1, _d1 = as3_dictDeletes, _l1 = any_keys(_o1), _i1 = 0; _l1 != NULL && _i1 < _l1->length; _i1++) {
+		if (any_key_gone(_o1, _l1, _i1, _d1)) {
+			continue;
+		}
 		_loc7_ = any_coerce_str(List_get(_l1, _i1));
 		if (as3_streq(any_typeof(dyn_index_in(&__3h_class, param1, any_str(_loc7_))), "object")) {
 			if (!any_is_null(dyn_get_site(&_dx38, &__3h_class, dyn_index_in(&__3h_class, param1, any_str(_loc7_)), "cols")) && !any_is_null(dyn_get_site(&_dx39, &__3h_class, dyn_index_in(&__3h_class, param1, any_str(_loc7_)), "rows"))) {
@@ -215,7 +223,10 @@ Any __3h___4B(Any param1)
 				}
 			} else {
 				dyn_index_set_in(&__3h_class, _loc2_, any_str(_loc7_), any_obj(Dict_new()));
-				for (_l2 = any_keys(dyn_index_in(&__3h_class, param1, any_str(_loc7_))), _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
+				for (_o2 = dyn_index_in(&__3h_class, param1, any_str(_loc7_)), _d2 = as3_dictDeletes, _l2 = any_keys(_o2), _i2 = 0; _l2 != NULL && _i2 < _l2->length; _i2++) {
+					if (any_key_gone(_o2, _l2, _i2, _d2)) {
+						continue;
+					}
 					_loc8_ = any_coerce_str(List_get(_l2, _i2));
 					dyn_index_set_in(&__3h_class, dyn_index_in(&__3h_class, _loc2_, any_str(_loc7_)), any_str(_loc8_), dyn_index_in(&__3h_class, dyn_index_in(&__3h_class, param1, any_str(_loc7_)), any_str(_loc8_)));
 				}
