@@ -41,7 +41,7 @@ static const Number BALL_JUMP = 30.0;
 /* the Circle Pad: what is less is the middle */
 static const Number PAD_DEAD = 0.2;
 /* the frames whose aim is kept: letting it go, the strongest of them is the shot (it springs back in two or three frames) */
-enum { KEPT = 4 };
+enum { PULLS_KEPT = 4 };
 /* the frames the mouse button stays down for a shot (the game reads it at its own timer's tick) */
 enum { SHOT_FRAMES = 3 };
 /* the game's own buttons on the lower screen (menu_tiles): a tile each, TILE pixels square, TILE_GAP apart from each other and from
@@ -67,7 +67,7 @@ static bool camKnown;
    on it */
 static bool shotSeen;
 static int32_t strokesWere;
-static Number keptX[KEPT], keptY[KEPT], keptPull[KEPT];
+static Number keptX[PULLS_KEPT], keptY[PULLS_KEPT], keptPull[PULLS_KEPT];
 static int keptCount;
 static int shotLeft;
 static Number shotX, shotY;
@@ -180,8 +180,8 @@ static void pad_aim(__c *g, Number ballX, Number ballY, Number scale)
 	/* a slingshot, as the mouse: the pad is pulled back, the ball goes the other way. The mouse is where the pad points, on the
 	   course (its height is default_ as long); the ball goes away from it */
 	Number x = ballX + px / m * pull * scale, y = ballY - py / m * pull * g->default_ * scale;
-	if (keptCount == KEPT) {
-		for (int i = 1; i < KEPT; i++)
+	if (keptCount == PULLS_KEPT) {
+		for (int i = 1; i < PULLS_KEPT; i++)
 			keptX[i - 1] = keptX[i], keptY[i - 1] = keptY[i], keptPull[i - 1] = keptPull[i];
 		keptCount--;
 	}
