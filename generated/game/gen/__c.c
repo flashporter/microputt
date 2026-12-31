@@ -352,6 +352,7 @@ static const GameVT __c_gvt = {
 	.DisplayObject_contentPolygons = (void *)Sprite_contentPolygons,
 	.DisplayObject_drawContent = (void *)Sprite_drawContent,
 	.DisplayObject_filterReach = (void *)DisplayObjectContainer_filterReach,
+	.DisplayObjectContainer_mouseArea = (void *)Sprite_mouseArea,
 	.InteractiveObject_tabByItself = (void *)Sprite_tabByItself,
 	.EventDispatcher_dispatchEvent = (void *)EventDispatcher_dispatchEvent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
@@ -822,7 +823,7 @@ Any __c___r(__c *self, const char *param1, const char *param2, int32_t param3, N
 					if (self->a < 1) {
 						self->a = 1;
 					}
-					List_set(self->points, self->hole, any_num(((Number)self->a * 100)));
+					List_setNum(self->points, self->hole, ((Number)self->a * 100));
 					dyn_set_site(&_dx19, &__c_class, dyn_get_site(&_dx18, &__c_class, List_get(self->__e, self->hole), "points"), "text", any_str(""));
 					self->__08 = 0;
 					self->__4 = 0;
@@ -1167,11 +1168,11 @@ void __c___25(__c *self, Event *volatile param1)
 		List_set(self->__4N, self->a, any_str(""));
 		++self->a;
 	}
-	List_set(self->__1d, 1, any_num(2));
-	List_set(self->__1d, 2, any_num(3));
-	List_set(self->__1d, 3, any_num(2));
-	List_set(self->__1d, 4, any_num(3));
-	List_set(self->__1d, 5, any_num(4));
+	List_setNum(self->__1d, 1, 2);
+	List_setNum(self->__1d, 2, 3);
+	List_setNum(self->__1d, 3, 2);
+	List_setNum(self->__1d, 4, 3);
+	List_setNum(self->__1d, 5, 4);
 	dyn_set_site(&_dx121, &__c_class, dyn_get_site(&_dx120, &__c_class, any_obj(AS3_NN(__5d *, self->__3e)->__2Y), "clock"), "embedFonts", any_bool(true));
 	as3_shown_num(&AS3_NN(MovieClip *, self->arrow01)->scaleY, offsetof(MovieClip, scaleY), self->default_);
 	as3_shown_num(&AS3_NN(MovieClip *, self->arrow02)->scaleY, offsetof(MovieClip, scaleY), self->default_);
