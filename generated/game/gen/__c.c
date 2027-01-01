@@ -1223,11 +1223,11 @@ void __c___25(__c *self, Event *volatile param1)
 	dyn_index_set_in(&__c_class, List_get(self->__2R, 5), any_num(3), any_num(695));
 	self->a = 1;
 	while (self->a <= self->dynamic) {
-		_t22 = self, AS3_STORE_FIELD(MovieClip *, AS3_NN(__c *, _t22), AS3_NN(__c *, _t22)->clip1, ((MovieClip *)as3_cast((void *)(DisplayObjectContainer_getChildByName((DisplayObjectContainer *)self, any_coerce_str(dyn_index_in(&__c_class, List_get(self->__2R, self->a), any_num(1))))), &MovieClip_class)));
-		_t23 = self, AS3_STORE_FIELD(MovieClip *, AS3_NN(__c *, _t23), AS3_NN(__c *, _t23)->clip2, ((MovieClip *)as3_cast((void *)(DisplayObjectContainer_getChildByName((DisplayObjectContainer *)self->clip1, any_coerce_str(dyn_index_in(&__c_class, List_get(self->__2R, self->a), any_num(2))))), &MovieClip_class)));
+		_t22 = self, AS3_STORE_FIELD(MovieClip *, AS3_NN(__c *, _t22), AS3_NN(__c *, _t22)->clip1, ((MovieClip *)as3_cast((void *)(DisplayObjectContainer_getChildByName((DisplayObjectContainer *)self, any_coerce_str(dyn_index_n(&__c_class, List_get(self->__2R, self->a), 1)))), &MovieClip_class)));
+		_t23 = self, AS3_STORE_FIELD(MovieClip *, AS3_NN(__c *, _t23), AS3_NN(__c *, _t23)->clip2, ((MovieClip *)as3_cast((void *)(DisplayObjectContainer_getChildByName((DisplayObjectContainer *)self->clip1, any_coerce_str(dyn_index_n(&__c_class, List_get(self->__2R, self->a), 2)))), &MovieClip_class)));
 		self->__5H = AS3_NN(MovieClip *, self->clip2)->x;
 		self->__2g = AS3_NN(MovieClip *, self->clip2)->y;
-		self->__0f = any_to_num(dyn_index_in(&__c_class, List_get(self->__2R, self->a), any_num(3)));
+		self->__0f = dyn_index_num(&__c_class, List_get(self->__2R, self->a), 3);
 		dyn_set_site(&_dx122, &__c_class, List_get(self->__2U, self->a), "x", any_num((((self->__5H * self->cos_) - (self->__2g * self->sin_)) + self->__2H)));
 		dyn_set_site(&_dx123, &__c_class, List_get(self->__2U, self->a), "y", any_num(((((((self->__5H * self->sin_) + (self->__2g * self->cos_)) - self->__0f)) * self->default_) + self->__1Z)));
 		dyn_set_site(&_dx127, &__c_class, dyn_get_site(&_dx126, &__c_class, dyn_get_site(&_dx125, &__c_class, dyn_get_site(&_dx124, &__c_class, List_get(self->__2U, self->a), "flag"), "text01"), "textnum"), "text", any_num(self->a));
@@ -1558,7 +1558,7 @@ void __c___0R(__c *self, MouseEvent *param1)
 Any __c__if(__c *self, Any param1)
 {
 	AS3_SELF(self);
-	return dyn_index_in(&__c_class, List_index_in(&__c_class, self->__3M, param1), any_num(1));
+	return dyn_index_n(&__c_class, List_index_in(&__c_class, self->__3M, param1), 1);
 	return ANY_UNDEF;
 }
 
@@ -1568,13 +1568,13 @@ void __c___13(__c *self)
 	AS3_SELF(self);
 	if (dyn_bool_site(&_dx198, &__c_class, AS3_NN(SharedObject *, self->__E)->data, "points")) {
 		TextField_set_text(AS3_NN(__5d *, self->__3e)->scores5, AS3_CAT(any_to_str(dyn_get_site(&_dx199, &__c_class, AS3_NN(SharedObject *, self->__E)->data, "points")), " points"));
-		self->__0J = AS3_INT(any_to_num(dyn_get_site(&_dx200, &__c_class, AS3_NN(SharedObject *, self->__E)->data, "points")));
+		self->__0J = AS3_INT(dyn_num_site(&_dx200, &__c_class, AS3_NN(SharedObject *, self->__E)->data, "points"));
 	} else {
 		TextField_set_text(AS3_NN(__5d *, self->__3e)->scores5, "");
 	}
 	if (dyn_bool_site(&_dx201, &__c_class, AS3_NN(SharedObject *, self->__E)->data, "rank")) {
 		dyn_callv_site(&_dx203, &__c_class, dyn_get_site(&_dx202, &__c_class, any_obj(AS3_NN(__5d *, self->__3e)->__T), "boost"), "gotoAndStop", 1, (Any[]){any_add(any_num(self->__1g), dyn_get_site(&_dx204, &__c_class, AS3_NN(SharedObject *, self->__E)->data, "rank"))});
-		self->__43 = AS3_INT(any_to_num(dyn_get_site(&_dx205, &__c_class, AS3_NN(SharedObject *, self->__E)->data, "rank")));
+		self->__43 = AS3_INT(dyn_num_site(&_dx205, &__c_class, AS3_NN(SharedObject *, self->__E)->data, "rank"));
 		_t1 = dyn_get_site(&_dx208, &__c_class, dyn_get_site(&_dx207, &__c_class, dyn_get_site(&_dx206, &__c_class, any_obj(AS3_NN(__5d *, self->__3e)->__T), "checkzone"), "checkpar"), "partext"), dyn_set_site(&_dx209, &__c_class, _t1, "text", any_str(__c___1t((__c *)self, self->__43)));
 	} else {
 		dyn_callv_site(&_dx211, &__c_class, dyn_get_site(&_dx210, &__c_class, any_obj(AS3_NN(__5d *, self->__3e)->__T), "boost"), "gotoAndStop", 1, (Any[]){any_num(100)});
@@ -1842,9 +1842,9 @@ void __c_each_(__c *self, TimerEvent *param1)
 	}
 	self->a = 1;
 	while (self->a <= self->dynamic) {
-		if (any_to_num(dyn_get_site(&_dx226, &__c_class, List_get(self->__e, self->a), "alpha")) > 0) {
+		if (dyn_num_site(&_dx226, &__c_class, List_get(self->__e, self->a), "alpha") > 0) {
 			if ((self->__04 > (self->__2F + 20000)) || (self->__4G == 1)) {
-				dyn_set_site(&_dx227, &__c_class, List_get(self->__e, self->a), "alpha", any_num((any_to_num(dyn_get_site(&_dx227, &__c_class, List_get(self->__e, self->a), "alpha")) - 0.04)));
+				dyn_set_site(&_dx227, &__c_class, List_get(self->__e, self->a), "alpha", any_num((dyn_num_site(&_dx227, &__c_class, List_get(self->__e, self->a), "alpha") - 0.04)));
 				self->__2F = 0;
 			}
 		} else {
@@ -1964,18 +1964,18 @@ void __c_each_(__c *self, TimerEvent *param1)
 			self->__4h = 0;
 		}
 	}
-	if (((((self->hole > 1) && (self->__04 < (self->__2F + 2000))) && (self->__5e == 2)) && any_eq(dyn_get_site(&_dx264, &__c_class, List_getN(self->__e, (Number)(((int64_t)self->hole - 1))), "visible"), any_bool(true))) && (any_to_num(dyn_get_site(&_dx265, &__c_class, List_getN(self->__e, (Number)(((int64_t)self->hole - 1))), "alpha")) < self->__0W)) {
+	if (((((self->hole > 1) && (self->__04 < (self->__2F + 2000))) && (self->__5e == 2)) && any_eq(dyn_get_site(&_dx264, &__c_class, List_getN(self->__e, (Number)(((int64_t)self->hole - 1))), "visible"), any_bool(true))) && (dyn_num_site(&_dx265, &__c_class, List_getN(self->__e, (Number)(((int64_t)self->hole - 1))), "alpha") < self->__0W)) {
 		dyn_set_site(&_dx266, &__c_class, List_getN(self->__e, (Number)(((int64_t)self->hole - 1))), "alpha", any_add(dyn_get_site(&_dx266, &__c_class, List_getN(self->__e, (Number)(((int64_t)self->hole - 1))), "alpha"), any_num(0.04)));
 	}
 	if ((self->__1R > 0) && (self->__04 > ((int64_t)self->__1R + 500))) {
 		dyn_set_site(&_dx267, &__c_class, List_getN(self->__e, (Number)(((int64_t)self->hole - 1))), "visible", any_bool(true));
 		dyn_set_site(&_dx268, &__c_class, List_getN(self->__e, (Number)(((int64_t)self->hole - 1))), "alpha", any_num(0.01));
 		self->__2F = self->__04;
-		if (any_to_num(dyn_get_site(&_dx271, &__c_class, dyn_get_site(&_dx270, &__c_class, dyn_get_site(&_dx269, &__c_class, List_getN(self->__e, (Number)(((int64_t)self->hole - 1))), "boostup"), "boost"), "currentFrame")) < ((int64_t)self->__1g - 2)) {
+		if (dyn_num_site(&_dx271, &__c_class, dyn_get_site(&_dx270, &__c_class, dyn_get_site(&_dx269, &__c_class, List_getN(self->__e, (Number)(((int64_t)self->hole - 1))), "boostup"), "boost"), "currentFrame") < ((int64_t)self->__1g - 2)) {
 			(__0h_inited ? (void)0 : __0h_static_init()), __0h___38("bird8", 0, 0.7, 0, (-0.3), 0);
-		} else if (any_to_num(dyn_get_site(&_dx274, &__c_class, dyn_get_site(&_dx273, &__c_class, dyn_get_site(&_dx272, &__c_class, List_getN(self->__e, (Number)(((int64_t)self->hole - 1))), "boostup"), "boost"), "currentFrame")) < ((int64_t)self->__1g - 1)) {
+		} else if (dyn_num_site(&_dx274, &__c_class, dyn_get_site(&_dx273, &__c_class, dyn_get_site(&_dx272, &__c_class, List_getN(self->__e, (Number)(((int64_t)self->hole - 1))), "boostup"), "boost"), "currentFrame") < ((int64_t)self->__1g - 1)) {
 			(__0h_inited ? (void)0 : __0h_static_init()), __0h___38("bird9", 0, 0.8, 0, (-0.3), 0);
-		} else if (any_to_num(dyn_get_site(&_dx277, &__c_class, dyn_get_site(&_dx276, &__c_class, dyn_get_site(&_dx275, &__c_class, List_getN(self->__e, (Number)(((int64_t)self->hole - 1))), "boostup"), "boost"), "currentFrame")) < self->__1g) {
+		} else if (dyn_num_site(&_dx277, &__c_class, dyn_get_site(&_dx276, &__c_class, dyn_get_site(&_dx275, &__c_class, List_getN(self->__e, (Number)(((int64_t)self->hole - 1))), "boostup"), "boost"), "currentFrame") < self->__1g) {
 			(__0h_inited ? (void)0 : __0h_static_init()), __0h___38("bird7", 0, 0.3, 0, (-0.3), 0);
 		} else if (any_eq(dyn_get_site(&_dx280, &__c_class, dyn_get_site(&_dx279, &__c_class, dyn_get_site(&_dx278, &__c_class, List_getN(self->__e, (Number)(((int64_t)self->hole - 1))), "boostup"), "boost"), "currentFrame"), any_num(self->__1g))) {
 			(__0h_inited ? (void)0 : __0h_static_init()), __0h___38("bird2", 0, 0.7, 0, (-0.3), 0);
@@ -2305,7 +2305,7 @@ static const char *__c_fn1(__c_ctor_env *_penv, Any _this, Number param1, const 
 	if (as3_strlen(AS3_NN(const char *, param2)) == 16) {
 		return param2;
 	}
-	return any_coerce_str(dyn_callv_site(&_dx1, &__c_class, _this, "f", 2, (Any[]){any_num((param1 + 1)), any_str(AS3_CAT(as3_str_add_any(param2, dyn_callv_site(&_dx3, &__c_class, dyn_index_in(&__c_class, dyn_get_site(&_dx2, &__c_class, _this, "n"), any_num(param1)), "toString", 1, (Any[]){any_num(16)}))))}));
+	return any_coerce_str(dyn_callv_site(&_dx1, &__c_class, _this, "f", 2, (Any[]){any_num((param1 + 1)), any_str(AS3_CAT(as3_str_add_any(param2, dyn_callv_site(&_dx3, &__c_class, dyn_index_n(&__c_class, dyn_get_site(&_dx2, &__c_class, _this, "n"), param1), "toString", 1, (Any[]){any_num(16)}))))}));
 	return NULL;
 }
 

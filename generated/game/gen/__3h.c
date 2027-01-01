@@ -100,20 +100,20 @@ void __3h___3l(Any param1)
 		(__b_inited ? (void)0 : __b_static_init()), __b___2r(NULL);
 		if (!any_is_null(dyn_get_site(&_dx1, &__3h_class, options, "name"))) {
 			if (as3_is(any_to_inst(dyn_get_site(&_dx2, &__3h_class, options, "name")), &TextField_class)) {
-				if (any_to_num(dyn_get_site(&_dx5, &__3h_class, dyn_get_site(&_dx4, &__3h_class, dyn_get_site(&_dx3, &__3h_class, options, "name"), "text"), "length")) > 0) {
+				if (dyn_length_num(&_dx5, &__3h_class, dyn_get_site(&_dx4, &__3h_class, dyn_get_site(&_dx3, &__3h_class, options, "name"), "text")) > 0) {
 					dyn_set_site(&_dx8, &__3h_class, options, "name", dyn_get_site(&_dx7, &__3h_class, dyn_get_site(&_dx6, &__3h_class, options, "name"), "text"));
 				}
 			}
 		}
 		if (!any_is_null(dyn_get_site(&_dx9, &__3h_class, options, "score"))) {
 			if (as3_is(any_to_inst(dyn_get_site(&_dx10, &__3h_class, options, "score")), &TextField_class)) {
-				if (any_to_num(dyn_get_site(&_dx13, &__3h_class, dyn_get_site(&_dx12, &__3h_class, dyn_get_site(&_dx11, &__3h_class, options, "score"), "text"), "length")) > 0) {
+				if (dyn_length_num(&_dx13, &__3h_class, dyn_get_site(&_dx12, &__3h_class, dyn_get_site(&_dx11, &__3h_class, options, "score"), "text")) > 0) {
 					dyn_set_site(&_dx16, &__3h_class, options, "score", dyn_get_site(&_dx15, &__3h_class, dyn_get_site(&_dx14, &__3h_class, options, "score"), "text"));
 				}
 			} else if (as3_is(any_to_inst(dyn_get_site(&_dx17, &__3h_class, options, "score")), &__4S_class)) {
 				dyn_set_site(&_dx20, &__3h_class, options, "score", dyn_get_site(&_dx19, &__3h_class, dyn_get_site(&_dx18, &__3h_class, options, "score"), "value"));
 			}
-			n = any_to_num(dyn_get_site(&_dx21, &__3h_class, options, "score"));
+			n = dyn_num_site(&_dx21, &__3h_class, options, "score");
 			if (isnan((Number)n)) {
 				_t1 = AS3_CAT("ERROR: Submitted score '", any_to_str(dyn_get_site(&_dx22, &__3h_class, options, "score")), "' will be rejected, score is 'Not a Number'"), (As3_traceOn ? as3_trace(_t1) : (void)0);
 			} else if ((n == (-INFINITY)) || (n == INFINITY)) {
@@ -211,11 +211,11 @@ Any __3h___4B(Any param1)
 				dyn_index_set_in(&__3h_class, _loc2_, any_str(_loc7_), any_obj(List_new()));
 				_loc5_ = dyn_index_in(&__3h_class, param1, any_str(_loc7_));
 				_loc4_ = 0;
-				while (_loc4_ < any_to_num(dyn_get_site(&_dx41, &__3h_class, dyn_get_site(&_dx40, &__3h_class, _loc5_, "rows"), "length"))) {
+				while (_loc4_ < dyn_length_num(&_dx41, &__3h_class, dyn_get_site(&_dx40, &__3h_class, _loc5_, "rows"))) {
 					_loc6_ = any_obj(Dict_new());
 					_loc3_ = 0;
-					while (_loc3_ < any_to_num(dyn_get_site(&_dx43, &__3h_class, dyn_get_site(&_dx42, &__3h_class, _loc5_, "cols"), "length"))) {
-						dyn_index_set_in(&__3h_class, _loc6_, dyn_index_in(&__3h_class, dyn_get_site(&_dx45, &__3h_class, _loc5_, "cols"), any_num(_loc3_)), dyn_index_in(&__3h_class, dyn_index_in(&__3h_class, dyn_get_site(&_dx44, &__3h_class, _loc5_, "rows"), any_num(_loc4_)), any_num(_loc3_)));
+					while (_loc3_ < dyn_length_num(&_dx43, &__3h_class, dyn_get_site(&_dx42, &__3h_class, _loc5_, "cols"))) {
+						dyn_index_set_in(&__3h_class, _loc6_, dyn_index_n(&__3h_class, dyn_get_site(&_dx45, &__3h_class, _loc5_, "cols"), _loc3_), dyn_index_n(&__3h_class, dyn_index_n(&__3h_class, dyn_get_site(&_dx44, &__3h_class, _loc5_, "rows"), _loc4_), _loc3_));
 						_loc3_++;
 					}
 					dyn_callv_site(&_dx46, &__3h_class, dyn_index_in(&__3h_class, _loc2_, any_str(_loc7_)), "push", 1, (Any[]){_loc6_});

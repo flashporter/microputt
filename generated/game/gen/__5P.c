@@ -48,17 +48,17 @@ const char *__5P___0X(int32_t param1, int32_t param2)
 	_loc9_ = ANY_UNDEF;
 	_loc3_ = "";
 	_loc4_ = 0;
-	_loc5_ = AS3_INT(any_to_num(dyn_get_site(&_dx1, NULL, List_get(__5P_use, ((int32_t)(uint32_t)(((int64_t)param1 - 5)) ^ 0x033B)), "length")));
+	_loc5_ = AS3_INT(dyn_length_num(&_dx1, NULL, List_get(__5P_use, ((int32_t)(uint32_t)(((int64_t)param1 - 5)) ^ 0x033B))));
 	while (_loc4_ < _loc5_) {
-		_loc6_ = AS3_INT(any_to_num(dyn_index_in(NULL, List_get(__5P_use, ((int32_t)(uint32_t)(((int64_t)param1 - 5)) ^ 0x033B)), any_num(_loc4_))));
+		_loc6_ = AS3_INT(dyn_index_num(NULL, List_get(__5P_use, ((int32_t)(uint32_t)(((int64_t)param1 - 5)) ^ 0x033B)), _loc4_));
 		_loc4_++;
-		_loc7_ = AS3_INT(any_to_num(dyn_index_in(NULL, List_get(__5P_use, ((int32_t)(uint32_t)(((int64_t)param1 - 5)) ^ 0x033B)), any_num(_loc4_))));
+		_loc7_ = AS3_INT(dyn_index_num(NULL, List_get(__5P_use, ((int32_t)(uint32_t)(((int64_t)param1 - 5)) ^ 0x033B)), _loc4_));
 		_loc8_ = any_num(2654435769u);
 		_loc9_ = any_num(84941944608.0);
 		while (!any_eq(_loc9_, any_num(0))) {
-			_loc7_ -= (_t1 = ((int64_t)((((int32_t)((uint32_t)_loc6_ << (4 & 31))) ^ (int32_t)(AS3_SHR(_loc6_, 5)))) + _loc6_), ((int32_t)(uint32_t)(_t1) ^ AS3_INT(any_to_num(any_add(_loc9_, any_num(AS3_INT(any_to_num(dyn_index_in(NULL, List_get(__5P_var, ((int32_t)(uint32_t)(((int64_t)param2 + 3)) ^ (-164))), any_num(((int32_t)(AS3_SHR(AS3_INT(any_to_num(_loc9_)), 11)) & 3)))))))))));
+			_loc7_ -= (_t1 = ((int64_t)((((int32_t)((uint32_t)_loc6_ << (4 & 31))) ^ (int32_t)(AS3_SHR(_loc6_, 5)))) + _loc6_), ((int32_t)(uint32_t)(_t1) ^ AS3_INT(any_to_num(any_add(_loc9_, any_num(AS3_INT(dyn_index_num(NULL, List_get(__5P_var, ((int32_t)(uint32_t)(((int64_t)param2 + 3)) ^ (-164))), ((int32_t)(AS3_SHR(AS3_INT(any_to_num(_loc9_)), 11)) & 3)))))))));
 			_loc9_ = any_num((any_to_num(_loc9_) - any_to_num(_loc8_)));
-			_loc6_ -= (_t2 = ((int64_t)((((int32_t)((uint32_t)_loc7_ << (4 & 31))) ^ (int32_t)(AS3_SHR(_loc7_, 5)))) + _loc7_), ((int32_t)(uint32_t)(_t2) ^ AS3_INT(any_to_num(any_add(_loc9_, any_num(AS3_INT(any_to_num(dyn_index_in(NULL, List_get(__5P_var, ((int32_t)(uint32_t)(((int64_t)param2 + 3)) ^ (-164))), any_num((AS3_INT(any_to_num(_loc9_)) & 3)))))))))));
+			_loc6_ -= (_t2 = ((int64_t)((((int32_t)((uint32_t)_loc7_ << (4 & 31))) ^ (int32_t)(AS3_SHR(_loc7_, 5)))) + _loc7_), ((int32_t)(uint32_t)(_t2) ^ AS3_INT(any_to_num(any_add(_loc9_, any_num(AS3_INT(dyn_index_num(NULL, List_get(__5P_var, ((int32_t)(uint32_t)(((int64_t)param2 + 3)) ^ (-164))), (AS3_INT(any_to_num(_loc9_)) & 3)))))))));
 		}
 		_loc3_ = AS3_CAT(_loc3_, AS3_CAT(as3_fromCharCode(_loc6_), as3_fromCharCode(_loc7_)));
 		_loc4_++;

@@ -539,7 +539,7 @@ const char *__b___4m(const char *param1)
 		Security_allowInsecureDomain(LIST(any_str("*")));
 	}
 	if (as3_str_indexOf(AS3_NN(const char *, param1), "http://", 0) != (-1)) {
-		_loc2_ = any_coerce_str(dyn_index_in(&__b_class, dyn_callv_site(&_dx20, &__b_class, List_get(as3_str_split(AS3_NN(const char *, param1), "/", 0x7fffffff), 2), "split", 1, (Any[]){any_str(":")}), any_num(0)));
+		_loc2_ = any_coerce_str(dyn_index_n(&__b_class, dyn_callv_site(&_dx20, &__b_class, List_get(as3_str_split(AS3_NN(const char *, param1), "/", 0x7fffffff), 2), "split", 1, (Any[]){any_str(":")}), 0));
 		if (!as3_streq(Security_get_sandboxType(), "application")) {
 			Security_allowDomain(LIST(any_str(_loc2_)));
 			Security_allowInsecureDomain(LIST(any_str(_loc2_)));
@@ -587,33 +587,36 @@ void __b___G(const char *param1, bool param2)
 		return;
 	}
 	_loc3_ = 0;
-	while (_loc3_ < as3_strlen(AS3_NN(const char *, param1))) {
-		_t2 = as3_str_charAt(AS3_NN(const char *, param1), _loc3_);
-		_s1 = as3_streq(_t2, "0") ? 0 : as3_streq(_t2, "1") ? 1 : as3_streq(_t2, "2") ? 2 : as3_streq(_t2, "3") ? 3 : as3_streq(_t2, "4") ? 4 : as3_streq(_t2, "5") ? 5 : as3_streq(_t2, "6") ? 6 : as3_streq(_t2, "7") ? 7 : as3_streq(_t2, "8") ? 8 : as3_streq(_t2, "9") ? 9 : as3_streq(_t2, "a") ? 10 : as3_streq(_t2, "b") ? 11 : as3_streq(_t2, "c") ? 12 : as3_streq(_t2, "d") ? 13 : as3_streq(_t2, "e") ? 14 : as3_streq(_t2, "f") ? 15 : 16;
-		switch (_s1) {
-		case 0:
-		case 1:
-		case 2:
-		case 3:
-		case 4:
-		case 5:
-		case 6:
-		case 7:
-		case 8:
-		case 9:
-		case 10:
-		case 11:
-		case 12:
-		case 13:
-		case 14:
-		case 15:
-			break;
-		case 16:
-			As3_traceOn ? as3_trace(AS3_CAT("WARNING: Board ID contains illegal characters: ", param1)) : (void)0;
-			return;
-			;
+	{
+		As3Text _tx1 = {param1, -1, false, 0, 0, 0};
+		while (_loc3_ < Text_lengthNN(&_tx1)) {
+			_t2 = Text_atNN(&_tx1, _loc3_);
+			_s1 = as3_streq(_t2, "0") ? 0 : as3_streq(_t2, "1") ? 1 : as3_streq(_t2, "2") ? 2 : as3_streq(_t2, "3") ? 3 : as3_streq(_t2, "4") ? 4 : as3_streq(_t2, "5") ? 5 : as3_streq(_t2, "6") ? 6 : as3_streq(_t2, "7") ? 7 : as3_streq(_t2, "8") ? 8 : as3_streq(_t2, "9") ? 9 : as3_streq(_t2, "a") ? 10 : as3_streq(_t2, "b") ? 11 : as3_streq(_t2, "c") ? 12 : as3_streq(_t2, "d") ? 13 : as3_streq(_t2, "e") ? 14 : as3_streq(_t2, "f") ? 15 : 16;
+			switch (_s1) {
+			case 0:
+			case 1:
+			case 2:
+			case 3:
+			case 4:
+			case 5:
+			case 6:
+			case 7:
+			case 8:
+			case 9:
+			case 10:
+			case 11:
+			case 12:
+			case 13:
+			case 14:
+			case 15:
+				break;
+			case 16:
+				As3_traceOn ? as3_trace(AS3_CAT("WARNING: Board ID contains illegal characters: ", param1)) : (void)0;
+				return;
+				;
+			}
+			_loc3_++;
 		}
-		_loc3_++;
 	}
 }
 
@@ -947,8 +950,8 @@ void __b___2r(Event *volatile param1)
 			bool _try1_pass = false;
 			as3_try_enter(&_try1);
 			if (setjmp(_try1.jb) == 0) {
-				if (any_to_num(dyn_get_site(&_dx82, &__b_class, __b_get_clip(), "numChildren")) > 1) {
-					dyn_callv_site(&_dx83, &__b_class, __b_get_clip(), "setChildIndex", 2, (Any[]){__b_get___0y(), any_num((any_to_num(dyn_get_site(&_dx84, &__b_class, __b_get_clip(), "numChildren")) - 1))});
+				if (dyn_num_site(&_dx82, &__b_class, __b_get_clip(), "numChildren") > 1) {
+					dyn_callv_site(&_dx83, &__b_class, __b_get_clip(), "setChildIndex", 2, (Any[]){__b_get___0y(), any_num((dyn_num_site(&_dx84, &__b_class, __b_get_clip(), "numChildren") - 1))});
 				}
 				as3_try_leave();
 			}

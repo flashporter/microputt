@@ -127,7 +127,7 @@ void __0P___0L(__0P *self, Any param1)
 		if (!(any_to_bool(dyn_index_in(&__0P_class, any_obj(self), dyn_get_site(&_dx12, &__0P_class, dyn_get_site(&_dx11, &__0P_class, param1, "privateProperties"), "tag"))))) {
 			dyn_index_set_in(&__0P_class, any_obj(self), dyn_get_site(&_dx14, &__0P_class, dyn_get_site(&_dx13, &__0P_class, param1, "privateProperties"), "tag"), any_num(0));
 		}
-		dyn_index_set_in(&__0P_class, any_obj(self), dyn_get_site(&_dx16, &__0P_class, dyn_get_site(&_dx15, &__0P_class, param1, "privateProperties"), "tag"), any_add(dyn_index_in(&__0P_class, any_obj(self), dyn_get_site(&_dx16, &__0P_class, dyn_get_site(&_dx15, &__0P_class, param1, "privateProperties"), "tag")), any_num((any_to_num(dyn_get_site(&_dx18, &__0P_class, dyn_get_site(&_dx17, &__0P_class, param1, "privateProperties"), "inc")) * any_to_num(dyn_get_site(&_dx19, &__0P_class, param1, "count"))))));
+		dyn_index_set_in(&__0P_class, any_obj(self), dyn_get_site(&_dx16, &__0P_class, dyn_get_site(&_dx15, &__0P_class, param1, "privateProperties"), "tag"), any_add(dyn_index_in(&__0P_class, any_obj(self), dyn_get_site(&_dx16, &__0P_class, dyn_get_site(&_dx15, &__0P_class, param1, "privateProperties"), "tag")), any_num((dyn_num_site(&_dx18, &__0P_class, dyn_get_site(&_dx17, &__0P_class, param1, "privateProperties"), "inc") * dyn_num_site(&_dx19, &__0P_class, param1, "count")))));
 	}
 }
 
@@ -314,7 +314,7 @@ void __0P___4D(__0P *self, __2d *param1)
 			continue;
 		}
 		_loc2_ = any_coerce_str(List_get(_l6, _i6));
-		_loc3_ = any_to_num(dyn_get_site(&_dx23, &__0P_class, dyn_index_in(&__0P_class, self->try, any_str(_loc2_)), "count"));
+		_loc3_ = dyn_num_site(&_dx23, &__0P_class, dyn_index_in(&__0P_class, self->try, any_str(_loc2_)), "count");
 		if (any_to_bool(dyn_index_in(&__0P_class, self->switch_, any_str(AS3_CAT(_loc2_, __0P___3N))))) {
 			_loc3_ -= any_to_num(dyn_index_in(&__0P_class, self->switch_, any_str(_loc2_)));
 		}
